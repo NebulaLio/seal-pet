@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -260,6 +260,16 @@
             <p class="eyebrow">WORLD SEAL DEX</p>
             <h1 data-i18n="dex.title">世界海豹圖鑑</h1>
             <p class="dex-sub" data-i18n="dex.sub">海豹科 20 種 · 19 現生 + 1 已滅絕 · SMM 2025</p>
+            <button class="library-entry" id="libraryBtn" type="button">
+              <span class="library-entry-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5c3.2-1.6 6.2-1.3 8 .3 1.8-1.6 4.8-1.9 8-.3v13.2c-3.2-1.6-6.2-1.3-8 .3-1.8-1.6-4.8-1.9-8-.3V5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 5.8v13.2M7 9h2.6M14.4 9H17M7 12h2.6M14.4 12H17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="library-entry-text">
+                <b data-i18n="library.entry">海豹圖書館</b>
+                <small data-i18n="library.entry.sub">20 篇自然史文章</small>
+              </span>
+              <span class="library-entry-arrow" aria-hidden="true">→</span>
+            </button>
           </div>
           <div class="dex-progress" title="已遇見的海豹" data-i18n-title="dex.progress.title">
             <strong id="foundCount">1</strong>
@@ -324,6 +334,45 @@
         <a href="https://www.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA</a>
       </div>
       <p class="dialog-footnote">Made with vanilla HTML, CSS, JavaScript, WebGL and a lot of fish. 建議使用 Safari、Chrome、Edge 或 Firefox 的最新版本。</p>
+    </div>
+  </dialog>
+
+  <dialog class="library-dialog" id="libraryDialog" aria-labelledby="libraryTitle">
+    <div class="library-shell">
+      <header class="library-top">
+        <div class="library-heading">
+          <p class="eyebrow">SEALO LIBRARY</p>
+          <h2 id="libraryTitle" data-i18n="library.title">海豹圖書館</h2>
+          <p class="library-sub" data-i18n="library.sub">20 種海豹科動物的詳細自然史</p>
+        </div>
+        <div class="library-top-right">
+          <div class="library-readcount"><span data-i18n="library.read">已讀</span> <b id="libReadCount">0</b> <span>/ 20</span></div>
+          <button class="dialog-close" id="libraryClose" type="button" aria-label="關閉圖書館" data-i18n-aria="library.close">×</button>
+        </div>
+      </header>
+
+      <div class="library-body">
+        <aside class="library-index">
+          <label class="library-search">
+            <span class="sr-only" data-i18n="library.search">搜尋海豹</span>
+            <svg class="library-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="libSearch" type="search" placeholder="搜尋名稱或學名…" data-i18n-placeholder="library.search" autocomplete="off" />
+          </label>
+          <div class="library-list-head">
+            <span data-i18n="library.index">館藏索引</span>
+            <span id="libListCount">20</span>
+          </div>
+          <div class="library-list" id="libList"></div>
+        </aside>
+
+        <article class="library-article" id="libArticle"></article>
+      </div>
+
+      <footer class="library-bottom">
+        <button class="lib-nav" id="libPrev" type="button" data-i18n="library.prev">← 上一種</button>
+        <div class="library-progress" aria-hidden="true"><i id="libProgressBar"></i></div>
+        <button class="lib-nav" id="libNext" type="button" data-i18n="library.next">下一種 →</button>
+      </footer>
     </div>
   </dialog>
 

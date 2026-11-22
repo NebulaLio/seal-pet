@@ -67,10 +67,10 @@
       iucn: "LC",
       names: { "zh-Hant": "環斑海豹", "zh-Hans": "环斑海豹", en: "Ringed seal", ja: "ワモンアザラシ" },
       info: {
-        "zh-Hant": { region: "環北極海域，以及波羅的海、拉多加湖與塞馬湖。", blurb: "圓滾滾的環斑小海豹，是北極海冰上的堅毅住客。", fact: "用前鰭的爪子在海冰上挖出呼吸孔，冰層再厚也難不倒牠。", diet: "魚類、磷蝦、甲殼類。", dive: "通常在100公尺以淺，最深約500公尺。", life: "25–30年" },
-        "zh-Hans": { region: "环北极海域，以及波罗的海、拉多加湖与塞马湖。", blurb: "圆滚滚的环斑小海豹，是北极海冰上的坚毅住客。", fact: "用前鳍的爪子在海冰上挖出呼吸孔，冰层再厚也难不倒它。", diet: "鱼类、磷虾、甲壳类。", dive: "通常在100米以浅，最深约500米。", life: "25–30年" },
-        en: { region: "Circumpolar Arctic, plus the Baltic Sea and Lakes Ladoga and Saimaa.", blurb: "A plump Arctic resident marked with pale rings.", fact: "It claws breathing holes through thick sea ice with its front flippers.", diet: "fish, krill and crustaceans", dive: "usually <100 m, recorded to ~500 m", life: "25–30 years" },
-        ja: { region: "北極海の周極域、バルト海、ラドガ湖・サイマー湖。", blurb: "まるまるとした体に環模様がある、北極の海氷のたくましい住人。", fact: "前肢の爪で厚い海氷に呼吸用の穴を掘り続けます。", diet: "魚類、オキアミ、甲殻類。", dive: "ふだんは100 m以浅、最深約500 m。", life: "25–30年" }
+        "zh-Hant": { region: "環北極海域，以及波羅的海與拉多加湖。", blurb: "圓滾滾的環斑小海豹，是北極海冰上的堅毅住客。", fact: "用前鰭的爪子在海冰上挖出呼吸孔，冰層再厚也難不倒牠。", diet: "魚類、磷蝦、甲殼類。", dive: "通常在100公尺以淺，最深約500公尺。", life: "25–30年" },
+        "zh-Hans": { region: "环北极海域，以及波罗的海与拉多加湖。", blurb: "圆滚滚的环斑小海豹，是北极海冰上的坚毅住客。", fact: "用前鳍的爪子在海冰上挖出呼吸孔，冰层再厚也难不倒它。", diet: "鱼类、磷虾、甲壳类。", dive: "通常在100米以浅，最深约500米。", life: "25–30年" },
+        en: { region: "Circumpolar Arctic, plus the Baltic Sea and Lake Ladoga.", blurb: "A plump Arctic resident marked with pale rings.", fact: "It claws breathing holes through thick sea ice with its front flippers.", diet: "fish, krill and crustaceans", dive: "usually <100 m, recorded to ~500 m", life: "25–30 years" },
+        ja: { region: "北極海の周極域、バルト海、ラドガ湖。", blurb: "まるまるとした体に環模様がある、北極の海氷のたくましい住人。", fact: "前肢の爪で厚い海氷に呼吸用の穴を掘り続けます。", diet: "魚類、オキアミ、甲殻類。", dive: "ふだんは100 m以浅、最深約500 m。", life: "25–30年" }
       }
     },
     {
@@ -433,6 +433,1027 @@
   ];
 
   const SPECIES_BY_ID = new Map(SPECIES.map((s) => [s.id, s]));
+
+  /* Detailed library articles, keyed by species id and then by locale.
+     Filled by the library content block below; the fallback keeps the
+     reading room usable even if an article is missing. */
+  const LIBRARY = {
+  "harbor-seal": {
+    "zh-Hant": {
+      "overview": "港海豹（Phoca vitulina）屬於海豹科海豹屬，是分布最廣的鰭足類之一。牠們沿北半球溫帶與寒帶海岸分布，涵蓋北大西洋與北太平洋，常出沒於河口、港灣與沙洲。與許多海豹不同，牠們對固定的上岸點相當忠誠，會反覆使用同一處休息地。",
+      "appearance": "成體通常長 1.4–1.9 公尺、重 60–170 公斤，雄性略大於雌性。身體呈魚雷狀，頭部圓鈍且沒有外耳殼，背部散布深色斑點，體色由灰白到深褐不等。每一隻的斑紋組合都不相同，宛如指紋。",
+      "behavior": "牠們多半獨居或成小群活動，並不形成嚴密的社會階層。繁殖期在春夏季，雌性在潮間帶或岩礁上產下單一幼崽，幼崽出生後數小時便能游泳。牠們以低沉的喉音與拍打水面溝通，並隨季節在覓食區與休息點之間短程移動。",
+      "foraging": "食物以魚類為主，也吃頭足類與甲殼類。牠們多在沿岸淺水覓食，通常下潛不到 100 公尺，但記錄到可達約 300 公尺。潛水時間一般不長，需要靠上岸休息來恢復。",
+      "conservation": "目前列為無危（LC），全球族群大致穩定。主要威脅包括漁業誤捕、棲地開發與人類在繁殖地的干擾。",
+      "facts": [
+        "牠們沒有外耳殼，在陸上只能靠腹部蠕動前進，無法像海獅那樣用前肢撐起身體。",
+        "鬍鬚根部密布神經，能偵測獵物游過留下的水流擾動。",
+        "同一隻個體可能連續多年回到同一個休息點，形成穩定的返家習性。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "港海豹（Phoca vitulina）属食肉目海豹科海豹属，是分布最广的鳍足类之一，沿北大西洋与北太平洋的温带和寒带海岸线分布，并延伸至北极边缘。它没有外耳廓，面部轮廓圆钝，在不同海域形成多个地理亚种，是海岸生态中最常被观察到的海豹之一。",
+      "appearance": "体长通常1.4–1.9米，体重60–170千克，雄性一般略大于雌性，身体呈流线型，四肢为鳍状。毛色从浅灰黄到深灰褐不等，全身散布大小不一的深色斑点，腹部颜色较浅，斑点图案个体差异很大。头部圆润，吻部较短，没有外耳廓，鼻孔呈V形。",
+      "behavior": "港海豹通常独居或以小群活动，不像许多北极海豹那样结成庞大的繁殖群。它们在潮间带沙洲、礁石和浮冰上休息与产仔，幼仔出生前胎毛已在子宫内脱落，因此一出生就能下水。水下通信包括哨声、咔嗒声和低频脉冲，个体间还会用胡须感知同伴留下的水动力痕迹。",
+      "foraging": "港海豹是机会主义捕食者，食谱包括各种鱼类、头足类和甲壳类，具体组成随海域和季节变化。它们多在100米以浅的水层觅食，也可下潜至约300米，潜水通常持续数分钟。捕食多在海底或中层水域完成，靠视觉与高度敏感的胡须定位猎物。",
+      "conservation": "IUCN列为无危（LC），全球种群数量仍较大，但局部海域受渔业误捕、污染物、船舶干扰和栖息地丧失影响。在部分国家，港海豹仍面临与养殖渔业冲突和非法射杀的问题。",
+      "facts": [
+        "港海豹的胎毛在母体内就已脱落，这在海豹科中并不常见，使幼仔出生后数小时便能跟随母兽下水。",
+        "每只港海豹的斑点图案都独一无二，研究者用照片识别技术追踪个体，效果类似识别鲸类的尾鳍。",
+        "它们能通过胡须感知水中同伴游过留下的涡流，即使在浑浊水域也能追踪移动目标。"
+      ]
+    },
+    "en": {
+      "overview": "The harbor seal (Phoca vitulina) is a true seal of the family Phocidae and one of the most widely distributed pinnipeds, ranging along temperate and subarctic coastlines of the North Atlantic and North Pacific. It belongs to the genus Phoca alongside the spotted seal and is often called the common seal in Europe. What sets it apart is its tolerance of shallow coastal waters, where it hauls out on rocks, sandbars and beaches exposed by the tide.",
+      "appearance": "Adults measure roughly 1.4–1.9 m and weigh 60–170 kg, with males generally a little larger than females in most populations. The body is fusiform, and the pelage is a mottled grey to brownish coat covered in dark or light spots, each animal's pattern being individually distinctive. Like all true seals it has no external ear flaps, only a small ear opening, and hind flippers that cannot be rotated forward under the body.",
+      "behavior": "Often living 20–30 years, harbor seals are mostly solitary at sea but gather in loose groups at haul-out sites, where they rest, thermoregulate and moult. Females give birth to a single pup on intertidal flats, rocky shores or ice, and the mother returns to the water to feed between suckling bouts, so pups can swim within hours of birth. Underwater they produce a range of clicks, creaks and roars, and their annual cycle revolves around a spring pupping season followed by a summer moult.",
+      "foraging": "They feed on fish, squid and crustaceans, taking prey both in the water column and on the seafloor. Most dives are shallower than 100 m, though they can reach depths of about 300 m and remain submerged for several minutes. They often feed at night, and their large eyes and sensitive whiskers serve them well in turbid coastal water.",
+      "conservation": "The harbor seal is assessed as Least Concern (LC) on the IUCN Red List and remains widespread, with a global population in the hundreds of thousands. Local threats include entanglement in fishing gear, boat disturbance, pollution and disease outbreaks such as phocine distemper virus.",
+      "facts": [
+        "Harbor seals can sleep underwater, surfacing to breathe automatically without fully waking.",
+        "Their spot patterns are unique to each individual and are used by researchers to identify seals from photographs.",
+        "They have no external ear flaps, only a tiny ear opening that closes when the seal dives."
+      ]
+    },
+    "ja": {
+      "overview": "食肉目アザラシ科に属する真正アザラシの一種で、北太平洋と北大西洋の温帯から寒帯の沿岸に広く分布します。港や河口にも現れることから、人里近い海岸でも見られるアザラシです。",
+      "appearance": "体長1.4〜1.9 m、体重60〜170 kgほどで、ずんぐりした体に丸い頭が載り、外耳介を持ちません。毛色は淡い灰褐色から暗褐色まで変異し、暗色の斑点が散らばります。雌雄の大きさの差は小さく、地域によっては雌が雄を上回ることもあります。",
+      "behavior": "ふだんは単独か小さな群れで暮らし、岩礁や砂州の上陸場を共有します。出産は春から初夏にかけて陸上で行われ、ふつう1頭の仔を産みます。低いうなり声や鼻を鳴らす音でコミュニケーションを取り、同じ上陸場へ繰り返し戻る習性があります。",
+      "foraging": "魚類を中心に、イカや甲殻類も食べる機会のある捕食者です。沿岸の海底近くから中層まで幅広く探り、潜水はふだん100 m以浅ですが、300 m前後に達することもあります。",
+      "conservation": "IUCNのレッドリストでは低懸念（LC）とされています。漁業との競合や混獲、船舶の攪乱、汚染物質の蓄積などが地域的な脅威です。",
+      "facts": [
+        "斑点の配置は個体ごとに異なり、写真による個体識別に利用されます。",
+        "仔は出産後数時間で泳ぎ始めることができ、白い綿毛を持たずに生まれます。",
+        "上陸場への回帰性が強く、同じ場所で長年観察される個体もいます。"
+      ]
+    }
+  },
+  "spotted-seal": {
+    "zh-Hant": {
+      "overview": "斑海豹（Phoca largha）屬於海豹科海豹屬，與港海豹親緣接近，分布限於北太平洋，包括白令海與鄂霍次克海。牠們與海冰關係密切，多在流冰邊緣活動。英文名源於成體身上明顯的深色斑點。",
+      "appearance": "成體通常長 1.4–1.8 公尺、重 65–120 公斤。背部灰白至銀灰色，密布深色斑點，腹部顏色較淺。剛出生的幼崽覆蓋白色胎毛，數週後才換成成體斑紋。",
+      "behavior": "牠們常成小群或數十隻聚集在浮冰上休息。繁殖與育幼都在冰上進行，雌性在冰面或雪洞中產下單一幼崽。牠們會隨海冰的消長做季節性移動。",
+      "foraging": "以魚類、甲殼類與頭足類為食，多在淺水區覓食。一般下潛 50–100 公尺，記錄到可達約 300 公尺。牠們常在冰層邊緣獵食，利用當地較高的生產力。",
+      "conservation": "目前列為無危（LC），但部分族群受海冰減少與漁業誤捕影響。牠們對海冰的依賴，使氣候變遷成為長期隱憂。",
+      "facts": [
+        "斑海豹與港海豹親緣很近，外型也相似，但斑海豹的斑點較大且分布較均勻。",
+        "幼崽的白色胎毛約在三到四週內脫落。",
+        "牠們是少數會利用流冰邊緣育幼的海豹之一。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "斑海豹（Phoca largha）与港海豹同属海豹属，是北太平洋的浮冰海豹，繁殖于白令海、鄂霍次克海，并南达中国渤海的辽东湾。它与港海豹外形相似，曾长期被视为同一物种，后来的形态与分子研究支持其独立地位。",
+      "appearance": "体长1.4–1.8米，体重65–120千克。全身淡黄灰至银灰色，密布深褐色斑点，斑点比港海豹更密集、对比更强，面部颜色较浅。幼仔出生时披白色胎毛，约三到四周后脱换为成体毛色。",
+      "behavior": "斑海豹在冬春季结成大小不等的群体，随浮冰移动，并在冰上完成产仔、哺乳和换毛。它们通常一雌一雄配对，幼仔在冰上出生，哺乳期约三到四周。秋季它们向北洄游到摄食场，部分个体每年往返数百至上千公里。",
+      "foraging": "斑海豹主要取食鱼类、甲壳类和头足类，在春季繁殖期也会在冰缘附近摄食。它们通常在50–100米水层捕食，可下潜至约300米。捕食方式以追逐和吸食为主，幼仔断奶后很快开始独立觅食。",
+      "conservation": "IUCN列为无危（LC），但中国辽东湾的繁殖群体因围填海、油气开发和渔业误捕而受到关注。该海域是中国近海唯一有斑海豹繁殖记录的场所，保护区内的人为干扰管理是保护重点。",
+      "facts": [
+        "辽东湾是斑海豹全球最南的繁殖地之一，每年冬季都有数百头聚集在浮冰上产仔。",
+        "斑海豹幼仔的白色胎毛在冰上并不显眼，但断奶后的脱换会持续数周，期间幼仔上岸时间明显增加。",
+        "斑海豹与港海豹直到20世纪末仍常被混为一谈，两者的头骨形态和繁殖行为差异是分类修订的关键证据。"
+      ]
+    },
+    "en": {
+      "overview": "The spotted seal (Phoca largha) is a true seal of the North Pacific, breeding on the seasonal sea ice of the Bering, Chukchi and Okhotsk seas and around Hokkaido. It was long treated as a subspecies of the harbor seal but is now recognised as a separate species on the basis of genetics, morphology and breeding behaviour. Unlike its coastal relative, it is closely tied to drifting pack ice for much of the year.",
+      "appearance": "Adults are about 1.4–1.8 m long and weigh 65–120 kg, with a robust body and a relatively small head. The coat is silvery-grey to yellowish-white and covered with dark, irregular spots, the pattern being denser on the back than on the belly. Pups are born with a white woolly lanugo that is shed within a few weeks, and males tend to be slightly larger than females.",
+      "behavior": "Spotted seals are ice-associated, hauling out on floes to rest, moult and give birth, and they often form loose aggregations rather than dense colonies. Pups are born on the ice in spring and are nursed for only a few weeks before becoming independent. They are wary animals that slip into the water at the first sign of disturbance, and they can live 25–35 years.",
+      "foraging": "Their diet consists mainly of fish, crustaceans and squid, taken in the shallow seas over the continental shelf. Most foraging dives are between about 50 and 100 m, although they can reach roughly 300 m. They often feed near the ice edge, where melting ice concentrates prey.",
+      "conservation": "The spotted seal is listed as Least Concern (LC), with a large population in the Bering and Okhotsk seas. Threats include bycatch, the loss of sea ice, and hunting in some parts of its range.",
+      "facts": [
+        "Spotted seal pups are born with a white, woolly coat and are nursed for only a few weeks on the ice.",
+        "The species was only widely accepted as distinct from the harbor seal in the late 20th century.",
+        "Females can give birth on drifting ice floes far from land."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、ベーリング海やオホーツク海の海氷域とその周辺に分布します。ゼニガタアザラシに近縁で外見も似ますが、出産を海氷上で行う点が生態の大きな違いです。",
+      "appearance": "体長1.4〜1.8 m、体重65〜120 kgほどで、灰褐色の体に暗色の斑点が散ります。頭部は丸く外耳介はなく、ゼニガタアザラシとの識別は頭骨の形や斑点の細部、生息環境によって行われます。",
+      "behavior": "春の海氷上に出産場所を集め、仔は白い綿毛に包まれて生まれます。ふだんは単独または小さな群れで過ごし、換毛期には氷上に集まります。冬には氷の縁に沿って移動し、繁殖期には雌雄が一時的な番いをつくります。",
+      "foraging": "魚類、甲殻類、イカなどを食べ、海氷の下や沿岸域で採食します。潜水はふだん50〜100 m程度で、300 m前後に達する記録もあります。",
+      "conservation": "IUCNでは低懸念（LC）と評価されています。海氷の減少や漁業との競合、混獲が将来的な懸念として挙げられます。",
+      "facts": [
+        "出産は海氷上で行われ、仔は白い綿毛を持って生まれます。",
+        "ゼニガタアザラシとは近縁で、かつて同種として扱われた時期がありました。",
+        "換毛期には氷上にまとまって上陸し、目立つ集団をつくります。"
+      ]
+    }
+  },
+  "ringed-seal": {
+    "zh-Hant": {
+      "overview": "環斑海豹（Pusa hispida）屬於海豹科環斑海豹屬，是北極分布最廣、數量最多的海豹。牠們分布於北極環極區，並在波羅的海與拉多加湖等隔離水域形成獨立族群。體型小巧，是北極食物網的關鍵物種。",
+      "appearance": "成體通常長 1.1–1.6 公尺、重 50–100 公斤，是北極最小的海豹。背部深灰，佈滿淺色環狀斑紋。雌性略小，頭部較小、吻部短。",
+      "behavior": "牠們多半獨居，但在繁殖季節會形成鬆散的聚集。雌性在積雪下挖掘雪洞生產與育幼，雪洞可保護幼崽免受掠食者與低溫。牠們的叫聲包括多種低頻咕噥與哨音，在冰下可傳得很遠。",
+      "foraging": "食物以魚類、磷蝦與甲殼類為主。多在 100 公尺以內覓食，但記錄到可達約 500 公尺。牠們能利用前肢的爪在冰下維持呼吸孔。",
+      "conservation": "目前列為無危（LC），但海冰減少正改變牠們的繁殖與換毛時程。部分隔離族群的情況更為嚴峻。",
+      "facts": [
+        "牠們用前肢的爪刮削冰層，維持呼吸孔敞開。",
+        "環斑海豹是北極熊最主要的獵物，北極熊的食性高度依賴牠們。",
+        "波羅的海與拉多加湖的族群長期隔離，各自演化出不同的特徵。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "环斑海豹（Pusa hispida）是环北极分布的小型海豹，见于北冰洋及其边缘海，并在波罗的海和拉多加湖形成隔离的种群。它以在冰上维护呼吸孔和在雪堆中筑巢产仔而闻名，是北极海豹中体型最小、分布最靠北的种类之一。",
+      "appearance": "体长1.1–1.6米，体重50–100千克，雌雄差异不大，雌性在繁殖期可能略重。毛色灰褐，背部和体侧散布由浅色环纹包围的深色斑点，环纹图案随年龄和地区变化。幼仔出生时披灰白色胎毛，出生数周后才脱换。",
+      "behavior": "环斑海豹多独居，繁殖期也不形成大群，雌性在雪堆下挖出的巢穴中产仔。它们用前爪在冰上刨出并反复维护呼吸孔，冬季可同时保持多个孔洞开放。叫声包括多种低频脉冲和颤音，在冰下能传播较远。",
+      "foraging": "食谱包括鱼类、磷虾和底栖甲壳类，以小型猎物为主，组成随季节和地区变化。它们多在100米以浅的水层觅食，也可下潜至约500米。潜水时间通常为几分钟，能在冰下狭窄空间内长距离移动。",
+      "conservation": "IUCN列为无危（LC），全球数量估计达数百万头，但气候变暖导致海冰减少和雪堆变薄，直接威胁其产仔和换毛。北极航运、油气开发和污染物也是潜在压力。",
+      "facts": [
+        "环斑海豹会用前爪刨开冰面，把呼吸孔维持在直径几十厘米，并定期回来清理新结的薄冰。",
+        "它在雪堆中挖出的产仔巢可深达一米以上，巢内温度明显高于外界，为幼仔抵御寒风。",
+        "北极熊最常捕食的海豹就是环斑海豹，冰面下的呼吸孔附近是典型的伏击地点。"
+      ]
+    },
+    "en": {
+      "overview": "The ringed seal (Pusa hispida) is the smallest and most numerous Arctic seal, occurring in a circumpolar ring around the northern hemisphere, with isolated relatives in the Baltic Sea and Lake Ladoga. It is a true seal of the family Phocidae and belongs to the genus Pusa, together with the Baikal and Caspian seals. Its association with land-fast ice and its habit of building snow lairs make it a defining species of the Arctic marine ecosystem.",
+      "appearance": "Adults measure about 1.1–1.6 m and weigh 50–100 kg, making the ringed seal the smallest of the Arctic seals. The coat is dark grey on the back and silver-white on the belly, marked with pale rings surrounding darker spots, the pattern that gives the species its name. The muzzle is short and blunt, the body is plump, and the foreflippers carry strong claws used for maintaining breathing holes.",
+      "behavior": "Ringed seals are largely solitary and remain faithful to the land-fast ice, where each adult maintains a series of breathing holes through the winter. Females excavate a snow lair over a breathing hole and give birth to a single pup there in spring, sheltering it from cold and predators, and the lair is also used for resting. They communicate with underwater calls, their annual cycle of pupping, moulting and fattening is tightly linked to the ice, and they can live about 25–30 years.",
+      "foraging": "Ringed seals feed on fish, krill and crustaceans, and their diet varies strongly with region and season. They forage mostly in the upper water column, usually shallower than 100 m, though dives to about 500 m have been recorded. They hunt under the ice and can exploit prey along the ice-water interface.",
+      "conservation": "The species is assessed as Least Concern (LC) globally because of its enormous circumpolar numbers, but several populations are of concern. The main threats are the loss of sea ice and snow cover with climate change, together with hunting, bycatch and pollution.",
+      "facts": [
+        "Ringed seals keep breathing holes open by scraping the ice with the sturdy claws of their foreflippers.",
+        "Females build snow lairs with a plunge hole into the water, giving birth in a cavity that can be several metres long.",
+        "They are the most abundant seal in the Arctic and the main prey of polar bears."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の小型種で、北極海とその周辺の海氷域に広く分布し、バルト海とラドガ湖には亜種とされる個体群がいます。体側の環状の斑紋が名前の由来で、海氷に深く結びついた生活を送ります。",
+      "appearance": "体長1.1〜1.6 m、体重50〜100 kgほどで、北極にすむアザラシとしては小型です。灰褐色の体に淡い環状の模様が並び、頭部は小さく丸みがあります。",
+      "behavior": "冬から春にかけて海氷上の雪を掘って雪洞をつくり、その中で出産と育仔を行います。雪洞は外気から身を守るだけでなく、捕食者から仔を隠す役割も果たします。ふだんは単独で行動し、繁殖期以外の社会関係はあまり知られていません。",
+      "foraging": "魚類、オキアミ、甲殻類などを食べ、氷の下の浅い水域で採食することが多いです。潜水はふだん100 m以浅ですが、500 m前後まで潜る記録があります。",
+      "conservation": "IUCNでは低懸念（LC）ですが、海氷の減少は分布全体に及ぶ長期的な脅威です。北極域ではホッキョクグマの主要な獲物として、生態系の鍵となる存在でもあります。",
+      "facts": [
+        "雪洞の中で出産・育仔を行い、仔は外気から守られます。",
+        "氷に開けた呼吸穴をかぎ爪で削って維持します。",
+        "ホッキョクグマにとって最重要の獲物の一つです。"
+      ]
+    }
+  },
+  "saimaa-ringed-seal": {
+    "zh-Hant": {
+      "overview": "塞馬環斑海豹（Pusa saimensis）目前被視為獨立種，僅分布於芬蘭的塞馬湖。牠們是少數完全生活在淡水中的海豹之一，也是全球最瀕危的鰭足類之一。族群數量很少，近年調查僅有數百隻。",
+      "appearance": "成體通常長 1.3–1.45 公尺、重 50–90 公斤。毛色較深，環狀斑紋對比明顯，吻部略短。長期隔離使牠們在外型與基因上都與海洋族群有別。",
+      "behavior": "牠們在冬季於雪堆中築巢生產，雪洞能保護幼崽。夏季則分散在湖岸休息與覓食，對固定休息點有忠誠度。牠們對人類干擾相當敏感，尤其育幼期間。",
+      "foraging": "以小型魚類為主，包括白鮭、鱸魚與擬鯉等。多在 40 公尺以內覓食，配合湖底地形。牠們常在光線較弱時活動。",
+      "conservation": "列為瀕危（EN），主要威脅包括漁網誤捕、湖岸開發與氣候變遷導致的雪洞減少。芬蘭已透過限制網具與人工雪堆等措施協助族群恢復。",
+      "facts": [
+        "牠們在冰期結束後與海洋中的環斑海豹分離，是研究淡水適應的珍貴案例。",
+        "冬季雪量不足時，牠們的雪洞容易崩塌，幼崽存活率因此下降。",
+        "芬蘭以人工堆雪協助牠們築巢，是針對單一物種的罕見保育措施。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "塞马湖环斑海豹（Pusa saimensis）目前被视为独立种，仅分布在芬兰塞马湖。它是全球仅有的几种淡水海豹之一，种群长期隔离，在形态和遗传上都有独特之处。",
+      "appearance": "体长1.3–1.45米，体重50–90千克，体型比海洋环斑海豹略小。毛色深灰，环纹图案不如海洋种群清晰，部分个体斑点较淡。头部相对较小，吻部短，皮下脂肪层在冬季明显增厚。",
+      "behavior": "塞马湖环斑海豹独居，冬季在湖岸积雪堆中挖巢产仔，雌性每胎通常只产一仔。它们在冰下活动，依靠提前刨出的呼吸孔换气，夏季则分散在湖中觅食和休息。种群性成熟较晚、繁殖率低，数量增长缓慢。",
+      "foraging": "食谱以小型淡水鱼为主，包括白鲑、鲈鱼和拟鲤等，也取食少量甲壳类。它们多在40米以浅的湖水中捕食，潜水时间较短。冬季在冰下觅食时，个体往往围绕固定的呼吸孔活动。",
+      "conservation": "IUCN列为濒危（EN），全球仅存约400–500头，主要威胁是渔网误捕、湖岸开发、航运干扰和暖冬导致积雪不足。芬兰通过限制网具、建立保护区和志愿者人工堆雪等措施帮助其繁殖。",
+      "facts": [
+        "塞马湖环斑海豹的产仔巢依赖湖岸的积雪堆，暖冬雪少时幼仔暴露在低温中的风险显著上升。",
+        "当地志愿者会在雪少的年份为海豹堆出人工雪堆，帮助雌性筑巢产仔。",
+        "它是全球分布范围最狭窄的海豹之一，全部种群都生活在一个芬兰湖泊中。"
+      ]
+    },
+    "en": {
+      "overview": "The Saimaa ringed seal (Pusa saimensis) is a freshwater seal found only in Lake Saimaa in eastern Finland, where it has been isolated from other ringed seals since the retreat of the last ice sheet. It is one of the world's rarest seals and one of only a handful of pinnipeds that live entirely in fresh water. It is recognised as a distinct species, descended from ringed seals cut off from the Baltic roughly 9,000–10,000 years ago.",
+      "appearance": "Adults are about 1.3–1.45 m long and weigh 50–90 kg, with a dark grey back and a paler belly. The pelage carries a striking pattern of light rings around darker blotches, and no two seals look quite alike. The head is small and rounded, the eyes sit relatively far forward, and the body is plump and short-snouted.",
+      "behavior": "Saimaa seals are solitary and strongly ice-associated, hauling out on rocks in summer and on the ice in spring to bask and moult. Females give birth in a snow lair dug into a drift on the lake ice, usually to a single pup, and the lair protects the pup from cold and predators. Their annual cycle is tied to the lake's ice, and they can live about 20–30 years.",
+      "foraging": "They feed mainly on small fish such as vendace, perch and roach, hunting in the lake's open water and along the shores. They usually forage in water less than 40 m deep, and individual dives can last several minutes. Their diet shifts with season and prey availability.",
+      "conservation": "The Saimaa ringed seal is assessed as Endangered (EN) on the IUCN Red List, with a population of roughly 500 animals. It is threatened by climate change, especially the loss of the snow drifts needed for breeding lairs, as well as by fishing bycatch, disturbance and the small size of its isolated population, and conservationists now build artificial snowbanks to help breeding.",
+      "facts": [
+        "It is one of only a handful of seals in the world that lives entirely in fresh water.",
+        "Conservationists pile artificial snowdrifts on the lake ice so that females can build lairs in mild winters.",
+        "The population has slowly increased from fewer than 200 in the 1980s to around 500 today."
+      ]
+    },
+    "ja": {
+      "overview": "フィンランドのサイマー湖だけに生息する淡水のアザラシで、現在は独立種（Pusa saimensis）とされています。氷期後の地殻変動によって海から取り残された個体群が起源で、淡水湖に適応した孤立個体群として知られます。",
+      "appearance": "体長1.3〜1.45 m、体重50〜90 kgほどで、ずんぐりした体に環状の斑紋があります。灰褐色の体は湖の水になじむ落ち着いた色合いを持ちます。",
+      "behavior": "冬は湖の氷上に雪洞を掘り、その中で出産します。雪が少ない年には氷の割れ目や岸辺の雪だまりを利用することもあります。単独性が強く、個体ごとの行動圏は比較的小さいとされます。",
+      "foraging": "ワカサギ、パーチ、ローチなどの小型魚を主に食べます。浅い湖底近くで採食し、潜水はふだん40 m以浅です。",
+      "conservation": "IUCNでは絶滅危惧（EN）に評価され、個体数は近年400〜500頭程度とされています。主な脅威は刺し網による混獲と、温暖化による氷の減少です。",
+      "facts": [
+        "約9,000年前にバルト海から切り離されて湖に取り残されたと考えられています。",
+        "雪洞は母仔にとって外敵と寒さを防ぐゆりかごになります。",
+        "個体数が少ないため、1頭の混獲が個体群に与える影響が大きいです。"
+      ]
+    }
+  },
+  "baikal-seal": {
+    "zh-Hant": {
+      "overview": "貝加爾海豹（Pusa sibirica）屬於海豹科環斑海豹屬，是貝加爾湖的特有種。牠們與塞馬環斑海豹同為少數完全生活在淡水中的海豹。牠們如何抵達這個位於西伯利亞內陸的湖泊，至今仍無定論。",
+      "appearance": "成體通常長 1.2–1.4 公尺、重 60–120 公斤，雌性略大於雄性。體色均勻的銀灰至深灰，腹部較淺，沒有明顯斑紋。身體脂肪層厚，適應湖水的低溫。",
+      "behavior": "牠們多在冬季於冰上聚集，雌性在雪洞中生產。夏季則分散覓食，但會集體上岸休息。牠們的叫聲與其他海豹相似，但研究相對有限。",
+      "foraging": "主食是貝加爾湖特有的油魚，也吃其他小型魚類。多在 10–50 公尺覓食，記錄到可達約 300 公尺。油魚白天待在深水、夜間上浮，牠們也隨之調整活動。",
+      "conservation": "目前列為無危（LC），族群數量相對穩定。潛在威脅包括湖水暖化、污染與漁業競爭。",
+      "facts": [
+        "牠們與環斑海豹的幾個淡水族群，是全球少數完全生活在淡水中的海豹。",
+        "壽命可達約五十年，在小型海豹中相當長。",
+        "牠們會在冰上維持呼吸孔，以便在結冰的湖面下活動。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "贝加尔海豹（Pusa sibirica）是生活在俄罗斯贝加尔湖的淡水海豹，与环斑海豹亲缘关系密切，通常被归入海豹属（Pusa）。它是贝加尔湖唯一的鳍足类，也是少数完全生活在淡水中的海豹之一。",
+      "appearance": "体长1.2–1.4米，体重60–120千克，雌性在冬末可因脂肪积累明显增重。毛色银灰至深灰，背部常有隐约的斑点或斑块，腹部较浅。身体呈饱满的纺锤形，皮下脂肪层很厚，以适应西伯利亚的严寒。",
+      "behavior": "贝加尔海豹多独居，冬季在冰上活动，用前爪维护呼吸孔，并在冰下雪堆或冰面产仔。雌性通常在二月至三月产仔，每胎一仔，幼仔披白色胎毛。它们会随季节在湖中做短距离移动，秋季在湖岸一带聚集。",
+      "foraging": "食谱以贝加尔湖特有的油鱼为主，也取食杜父鱼等小型鱼类。它们多在10–50米水层捕食，可下潜至约300米。油鱼富含脂肪，是海豹在冰下快速积累能量的重要来源。",
+      "conservation": "IUCN列为无危（LC），种群数量估计在数万至十余万头之间，主要威胁包括渔业误捕、污染和气候变化导致的冰情变化。贝加尔湖的旅游开发和航运干扰也受到关注。",
+      "facts": [
+        "贝加尔海豹是贝加尔湖唯一的鳍足类，也是世界上少数几种完全生活在淡水中的海豹之一。",
+        "它在冰下雪堆中产仔，幼仔出生后数周内不能下水，母兽会一直守在旁边。",
+        "贝加尔海豹的寿命可长达约50年，在小型海豹中属于较长寿的种类。"
+      ]
+    },
+    "en": {
+      "overview": "The Baikal seal (Pusa sibirica) is a freshwater seal found throughout Lake Baikal in Siberia and is one of the few pinnipeds that never enters the sea. It is one of the smallest true seals, closely related to the ringed seal, and its origin has long puzzled biologists, with the leading idea being an ancestor that reached the lake from the Arctic via ancient river systems. It is also unusual for its long life span, with individuals recorded reaching about 50 years.",
+      "appearance": "Adults are about 1.2–1.4 m long and weigh 60–120 kg, with a plump, torpedo-shaped body. The coat is dark grey to olive-brown above and paler below, and adults often show a silvery sheen, while pups are born with a white lanugo. The head is relatively small with large eyes, and heavy claws on the foreflippers are used to maintain breathing holes in the ice.",
+      "behavior": "Baikal seals are generally solitary but can gather in groups where ice conditions or food concentrate them, and in winter they maintain breathing holes through the ice. Females give birth to a single pup in a snow lair on the ice between February and April, and pups are nursed for several weeks. They are strong swimmers that make seasonal movements across the lake, following ice and prey.",
+      "foraging": "Their diet is dominated by the golomyanka, a translucent, oil-rich fish that is itself unique to Lake Baikal, along with other fishes and invertebrates. They usually feed at 10–50 m, although dives to about 300 m have been recorded. Baikal seals can remain submerged for several minutes.",
+      "conservation": "The Baikal seal is assessed as Least Concern (LC), with a population usually estimated at around 100,000 animals, though counts vary. Threats include hunting, bycatch, pollution and, increasingly, the effects of warming winters on the ice the seals depend on.",
+      "facts": [
+        "It is one of the few seal species that lives entirely in fresh water.",
+        "Its main prey, the golomyanka, is a translucent fish that can make up most of the seal's diet.",
+        "Baikal seals can live up to about 50 years, unusually long for such a small seal."
+      ]
+    },
+    "ja": {
+      "overview": "ロシアのバイカル湖だけに生息する淡水のアザラシで、アザラシ科に属します。淡水湖にのみ暮らす数少ないアザラシの一つで、湖の深い水域にすむ魚を主食とする独特の生態を持ちます。",
+      "appearance": "体長1.2〜1.4 m、体重60〜120 kgほどで、ずんぐりした体型と大きな目を持ちます。毛色は灰褐色で、背中側はやや濃く、腹部は淡くなります。",
+      "behavior": "冬の終わりから春にかけて氷上の雪洞で出産し、仔は白い綿毛で生まれます。ふだんは単独か小さな群れで行動し、換毛期には氷上や岩場に集まります。冬には氷の割れ目や呼吸穴を利用して水中を行き来します。",
+      "foraging": "バイカル湖固有のゴロミャンカなど、脂分の多い魚を主に食べます。水深10〜50 mで採食することが多く、300 m前後まで潜る記録もあります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。狩猟や漁網への混獲、湖の汚染、氷況の変化が注目されています。",
+      "facts": [
+        "主食のゴロミャンカはバイカル湖固有の魚です。",
+        "出産は氷上の雪洞で行われ、仔は白い毛で生まれます。",
+        "アザラシとしては長命で、50年近く生きた記録があります。"
+      ]
+    }
+  },
+  "caspian-seal": {
+    "zh-Hant": {
+      "overview": "裡海海豹（Pusa caspica）屬於海豹科環斑海豹屬，是裡海的特有種，與貝加爾海豹、環斑海豹親緣接近。牠們是裡海唯一的海洋哺乳動物，棲息於這個封閉的內陸水域。族群在二十世紀大幅衰退。",
+      "appearance": "成體通常長 1.2–1.5 公尺、重 50–90 公斤。背部深灰、腹部淺色，斑紋隨年齡變化。雄性略大，吻部較長。",
+      "behavior": "牠們在冬季聚集於裡海北部的冰面繁殖，雌性在冰上生產。夏季隨獵物分布遷移，部分個體會游到裡海南部。牠們會形成季節性的群體，但社會結構研究不多。",
+      "foraging": "以小魚與甲殼類為食，常在淺水區活動。一般下潛不到 50 公尺，記錄到可達約 200 公尺。牠們會跟隨魚群的季節性移動。",
+      "conservation": "列為瀕危（EN），主要威脅包括漁網誤捕、病毒性疾病、棲地退化與海冰減少。整體族群自二十世紀以來大幅下降。",
+      "facts": [
+        "牠們是裡海唯一的海洋哺乳動物。",
+        "近年曾多次發生大量死亡事件，與病毒性疾病有關。",
+        "裡海是封閉水域，牠們的族群無法與其他海域交流。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "里海海豹（Pusa caspica）是里海特有的海豹，与环斑海豹同属，也是里海唯一的鳍足类。它在里海北部冬季冰面上繁殖，夏秋季随鱼群在整片海域洄游。",
+      "appearance": "体长1.2–1.5米，体重50–90千克，雄性略大。毛色灰黄至灰褐，背部散布深色斑点，腹部较浅，幼仔出生时披白色胎毛。身体较短粗，皮下脂肪层随季节变化明显。",
+      "behavior": "里海海豹在冬春季于里海北部的冰上结成较大群体，完成产仔、哺乳和换毛。雌性在冰面或冰缘产仔，每胎一仔，哺乳期约三到四周。夏季冰融后，它们分散到里海中部和南部较深水域觅食。",
+      "foraging": "食谱以小型鱼类和甲壳类为主，包括棱鲱等，具体组成随季节和海域变化。它们多在50米以浅的水层捕食，可下潜至约200米。冬季冰下觅食时，个体会利用冰裂缝和呼吸孔活动。",
+      "conservation": "IUCN列为濒危（EN），主要威胁包括渔业误捕、里海水位下降、污染和航运，历史上还曾因皮毛和脂肪被大量捕杀。近几十年里海北部多次发生海豹大规模死亡事件，原因被认为与疾病、污染和缺氧等因素有关。",
+      "facts": [
+        "里海海豹是里海唯一的鳍足类，与世隔绝的演化使它成为一个独立物种。",
+        "它的繁殖完全依赖里海北部的冬季海冰，暖冬冰情不足会直接影响幼仔存活。",
+        "20世纪上半叶，里海海豹曾因皮毛和油脂被商业猎捕，种群数量大幅下降。"
+      ]
+    },
+    "en": {
+      "overview": "The Caspian seal (Pusa caspica) is a small true seal found only in the Caspian Sea, the world's largest inland body of water. It is the Caspian's only marine mammal and belongs to the same genus as the ringed and Baikal seals, its ancestors having entered the Caspian from the Arctic long ago. It is now seriously depleted and is one of the most threatened seals in the world.",
+      "appearance": "Adults are 1.2–1.5 m long and weigh 50–90 kg, with a compact body and a relatively short muzzle. Adults are greyish above with a paler belly and scattered dark spots, while newborn pups are covered in white lanugo that is shed within a few weeks. The eyes are large and the face is short and somewhat dog-like.",
+      "behavior": "Caspian seals are gregarious and migrate seasonally within the sea, moving north in autumn and winter and dispersing south in summer. In winter they gather on the northern ice, where females give birth to a single pup and the population moults, and in summer they haul out on rocky islands and spits. They can live about 25–35 years.",
+      "foraging": "They feed on small fish such as kilka, gobies and herring, along with crustaceans, taken mainly in the upper water column. Most dives are shallower than 50 m, though they can reach about 200 m. They often forage in open water away from the shore.",
+      "conservation": "The Caspian seal is assessed as Endangered (EN) and has declined dramatically since the 20th century, from perhaps more than a million animals to roughly 100,000 or fewer. The main threats are bycatch in fishing gear, hunting, pollution, disease and the shrinking of the sea's winter ice.",
+      "facts": [
+        "It is the only seal and the only marine mammal native to the Caspian Sea.",
+        "Its pups are born on the winter ice of the northern Caspian and are nursed for only a few weeks.",
+        "The population fell by an estimated 90 percent or more during the 20th century, largely because of hunting and bycatch."
+      ]
+    },
+    "ja": {
+      "overview": "カスピ海だけに生息する固有のアザラシで、アザラシ科に属します。内陸の塩湖に閉じ込められた個体群として独自に進化し、冬の北カスピ海の海氷に依存して繁殖します。",
+      "appearance": "体長1.2〜1.5 m、体重50〜90 kgほどで、灰色から灰褐色の体に小さな斑点が散ります。頭部は丸く、外耳介はありません。",
+      "behavior": "冬から春にかけて北カスピ海の氷上で出産し、仔は白い綿毛で生まれます。繁殖期以外は単独か小さな群れで過ごし、換毛期には氷上や島に集まります。季節的にカスピ海を南北に回遊します。",
+      "foraging": "小型魚や甲殻類を食べ、浅い海域で採食することが多いです。潜水はふだん50 m以浅ですが、200 m前後に達することもあります。",
+      "conservation": "IUCNでは絶滅危惧（EN）に評価されています。20世紀に100万頭規模から大きく減少したとされ、混獲、海氷の減少、狩猟、疾病が脅威です。",
+      "facts": [
+        "カスピ海の固有種で、外洋とつながっていない湖で暮らします。",
+        "冬の北カスピ海の氷上で出産します。",
+        "20世紀の間に個体数が大きく減少したとされています。"
+      ]
+    }
+  },
+  "ribbon-seal": {
+    "zh-Hant": {
+      "overview": "帶紋海豹（Histriophoca fasciata）屬於海豹科帶紋海豹屬，分布限於白令海與鄂霍次克海，與海冰密切相關。牠們以身上四條淺色帶狀斑紋聞名，是外型最獨特的海豹之一。族群估算困難，因為牠們棲息於偏遠的流冰區。",
+      "appearance": "成體通常長 1.5–1.8 公尺、重 70–110 公斤，雌性略大於雄性。體色深褐至近黑，身上有兩條環繞身體的淺色帶與兩條自肩部延伸的帶狀紋。幼崽出生時全身白色，之後逐漸換成成體圖案。",
+      "behavior": "牠們多半獨居，較少形成大群，是海豹中社會性較低的一種。繁殖與育幼都在流冰上進行，雌性在冰上生產與哺乳。牠們會隨海冰邊緣移動，冬季分布較南。",
+      "foraging": "以魚類、頭足類與甲殼類為食，多在較深水域獵食。一般下潛 100–300 公尺，記錄到可達約 600 公尺。牠們的潛水能力在小型海豹中相當突出。",
+      "conservation": "目前列為無危（LC），但海冰減少可能影響其繁殖與換毛。牠們也面臨漁業誤捕與航運活動的潛在威脅。",
+      "facts": [
+        "四條淺色帶狀紋在出生時並不存在，需經換毛才逐漸顯現。",
+        "牠們常在流冰上單獨休息，較少形成大群。",
+        "牠們能下潛到約六百公尺，在小型海豹中相當少見。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "带纹海豹（Histriophoca fasciata）是北太平洋浮冰区的海豹，繁殖于白令海和鄂霍次克海，属海豹科带纹海豹属。它因成年个体身上醒目的浅色环带而得名，是北极海豹中图案最独特的一种。",
+      "appearance": "体长1.5–1.8米，体重70–110千克，雌雄体型相近，雄性环带通常更宽、对比更强。成年个体体色深褐至近黑，头颈、前肢和躯干周围各有一条乳白色至淡黄色的环带。幼仔出生时披白色胎毛，数周后脱换为灰蓝色幼年毛。",
+      "behavior": "带纹海豹多独居，春季在浮冰上繁殖和换毛，不形成密集的繁殖群。雌性在冰上产仔，哺乳期约三到四周，幼仔在此期间快速积累脂肪。它们冬季随冰缘南移，夏季则退向北方较深的水域。",
+      "foraging": "食谱包括鱼类、头足类和甲壳类，以中上层和近底层猎物为主。它们通常在100–300米水层捕食，可下潜至约600米，是北极海豹中潜水较深的种类之一。捕食多在夜间或晨昏进行，与猎物的垂直迁移有关。",
+      "conservation": "IUCN列为无危（LC），全球种群数量估计在数十万头，主要不确定性来自海冰减少和渔业误捕。由于观测困难，其种群趋势的长期数据仍较有限。",
+      "facts": [
+        "带纹海豹的环带图案在出生后最初几年才逐渐形成，成年雄性的对比最强。",
+        "它是北极海豹中研究最少、目击记录最零散的种类之一，许多个体一生都在浮冰边缘活动。",
+        "带纹海豹随浮冰季节性南北移动，冬季常出现在白令海的冰缘水域。"
+      ]
+    },
+    "en": {
+      "overview": "The ribbon seal (Histriophoca fasciata) is a little-known ice seal of the Bering and Okhotsk seas, named for the striking pale bands that loop around its body. It is the only living member of the genus Histriophoca and is one of the least studied of all seals. Like other ice-associated seals of the North Pacific, it depends on seasonal pack ice for breeding, nursing and moulting.",
+      "appearance": "Adults are 1.5–1.8 m long and weigh 70–110 kg, with a relatively slender body and a small head. The coat is dark brown to black, overlaid by four broad, cream-coloured bands: one around the neck, one around the middle, and one around each foreflipper. Males tend to have bolder bands than females, and pups are born in a white lanugo.",
+      "behavior": "Ribbon seals are usually solitary, and outside the breeding season they are most often seen alone on drifting ice. They whelp on the pack ice in spring, where females give birth to a single pup, and they moult on the ice in early summer before dispersing into open water. They are wary and difficult to approach, which helps explain how little is known about them, and they can live about 20–30 years.",
+      "foraging": "They eat fish, squid and crustaceans, feeding both near the surface and at moderate depths. Most dives are between about 100 and 300 m, with a maximum recorded depth of roughly 600 m. They often forage along the ice edge and over the continental shelf.",
+      "conservation": "The ribbon seal is assessed as Least Concern (LC), with a large population in the Bering and Okhotsk seas. The main concerns are the projected loss of sea ice with climate change, bycatch and hunting.",
+      "facts": [
+        "Its four pale bands give the species its common name, while the scientific name fasciata refers to the same markings.",
+        "It is the only species in the genus Histriophoca.",
+        "Unlike many seals, ribbon seals are rarely found in large groups and are usually seen alone."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、ベーリング海とオホーツク海の海氷域に分布します。成獣の体に白い帯状の模様が浮かぶ、鰭脚類でも特に印象的な色彩を持つアザラシです。",
+      "appearance": "体長1.5〜1.8 m、体重70〜110 kgほどで、暗褐色の地に白い帯状の模様が首、体側、後肢付近を巡ります。仔は白い綿毛で生まれ、模様は成長に伴って現れます。",
+      "behavior": "春の海氷上で出産し、ふだんは単独か小さな群れで過ごします。繁殖期には雌雄が一時的な番いをつくりますが、大きな集団を作ることは少ないとされます。冬には海氷の縁に沿って移動します。",
+      "foraging": "魚類、イカ、甲殻類を食べ、海氷の下の中層から海底近くまで幅広く探ります。潜水は100〜300 m程度がふつうで、600 m前後まで潜る記録があります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。海氷の減少と漁業との競合、混獲が主な懸念です。",
+      "facts": [
+        "成獣の帯状の模様は個体によって配置が異なります。",
+        "出産は海氷上で行われ、仔は白い綿毛に包まれています。",
+        "氷上ではふつう単独で休み、大きな集団を作りません。"
+      ]
+    }
+  },
+  "harp-seal": {
+    "zh-Hant": {
+      "overview": "豎琴海豹（Pagophilus groenlandicus）屬於海豹科豎琴海豹屬，分布於北大西洋的浮冰區，分為三個主要繁殖族群。成體背部的深色斑紋形似豎琴，因而得名。牠們是北大西洋數量最多的海豹之一。",
+      "appearance": "成體通常長 1.5–1.9 公尺、重 100–180 公斤，雄性略大。成體背部銀灰，上有深色豎琴狀或鞍狀斑紋，頭部為黑色。幼崽出生時覆蓋白色胎毛，是著名的「白毛海豹」。",
+      "behavior": "牠們在繁殖季形成數萬至數十萬隻的大群，集中在浮冰上生產。雌性在冰上哺育幼崽約十二天，期間幾乎不進食。之後牠們會遷移到覓食區，並在夏季於北極水域換毛。",
+      "foraging": "以魚類為主，包括毛鱗魚與北極鱈，也吃磷蝦與甲殼類。多在 150 公尺以內覓食，記錄到可達約 500 公尺。牠們會跟隨魚群的季節性移動，進行長距離遷徙。",
+      "conservation": "列為近危（NT），主要威脅包括海冰減少、漁業誤捕與獵捕。族群整體仍大，但部分區域的趨勢令人擔憂。",
+      "facts": [
+        "幼崽的白色胎毛在哺乳約十二天後開始脫落，之後便獨自面對冰面。",
+        "三個繁殖族群的遷移路線與覓食區各不相同。",
+        "豎琴狀斑紋只出現在成體背部，幼崽與年輕個體並沒有。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "竖琴海豹（Pagophilus groenlandicus）是北大西洋浮冰区的海豹，属海豹科竖琴海豹属，繁殖群体集中在加拿大圣劳伦斯湾、纽芬兰外海和白海。成年个体背部有醒目的黑色竖琴状斑纹，是北大西洋数量最多的海豹之一。",
+      "appearance": "体长1.5–1.9米，体重100–180千克，雄性略大。成年个体头颈部黑色，背部浅灰，两侧各有一条深色弧形带，在背部汇合成竖琴状图案，雌性的图案较淡。幼仔出生时披白色胎毛，哺乳期约两周。",
+      "behavior": "竖琴海豹在春季于浮冰上结成庞大的繁殖群，雌性在冰上产仔，哺乳期仅约12天。断奶后幼仔独自留在冰上禁食数周，直到脂肪积累足够再下水。成年个体在繁殖后向北迁徙至北极水域度夏，秋季再南返。",
+      "foraging": "食谱以鱼类为主，包括毛鳞鱼和极地鳕，也取食磷虾和其他甲壳类。它们多在150米以浅的水层觅食，可下潜至约500米。繁殖季和换毛期成年个体摄食明显减少，主要依靠储存的脂肪。",
+      "conservation": "IUCN列为近危（NT），西北大西洋种群数量在数百万头量级，但海冰减少、渔业竞争和捕猎仍是关注点。加拿大和格陵兰等地的商业捕猎受到配额管理，科学争议集中在捕猎对种群的影响。",
+      "facts": [
+        "竖琴海豹的哺乳期只有约12天，是哺乳动物中最短的之一，幼仔在此期间体重可增至出生时的两倍以上。",
+        "白色胎毛幼仔不善于游泳，要靠冰面支撑，冰情异常时存活率会明显下降。",
+        "竖琴海豹每年在繁殖地和北极摄食场之间往返数千公里，是长距离迁徙的鳍足类之一。"
+      ]
+    },
+    "en": {
+      "overview": "The harp seal (Pagophilus groenlandicus) is an abundant pack-ice seal of the North Atlantic, breeding in three main regions: the Gulf of St Lawrence and Newfoundland, the Greenland Sea near Jan Mayen, and the White Sea. It is the only species in the genus Pagophilus, whose name means ice-lover. Its English name comes from the dark, harp-shaped marking on the back of adults.",
+      "appearance": "Adults are 1.5–1.9 m long and weigh 100–180 kg, with males slightly larger than females. The body is silvery-grey with a dark face and a black harp-shaped band running from the shoulders along the flanks. Pups are born with a white lanugo, and young animals pass through mottled and spotted stages before reaching adult coloration.",
+      "behavior": "Harp seals are highly social, gathering in enormous herds on the pack ice to give birth, mate and moult. Females give birth to a single white-coated pup in late winter and nurse it for only about 12 days before abandoning it to fend for itself. The seals migrate long distances between breeding and feeding grounds, and they can live about 25–30 years.",
+      "foraging": "They feed on fish such as capelin and polar cod, as well as krill and other crustaceans, and they are important predators in North Atlantic food webs. Most dives are shallower than 150 m, though they can reach about 500 m. They often feed in large, loose groups and follow the seasonal movements of capelin.",
+      "conservation": "The harp seal is assessed as Near Threatened (NT) on the IUCN Red List, though it remains one of the most numerous seals in the North Atlantic. Threats include the loss of breeding ice due to climate change, bycatch, and commercial hunting, which is managed in Canada, Greenland and Norway.",
+      "facts": [
+        "Its harp-shaped back marking is the source of the English name.",
+        "Harp seal mothers nurse their pups for only about 12 days, among the shortest nursing periods of any seal.",
+        "The species migrates thousands of kilometres between its breeding ice and summer feeding areas."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、北大西洋の流氷域に分布します。成獣の背に描かれる竪琴のような模様が名前の由来で、大規模な繁殖集団をつくることで知られます。",
+      "appearance": "体長1.5〜1.9 m、体重100〜180 kgほどで、成獣は銀白色の体に黒い頭部と背の竪琴状の模様を持ちます。仔は白い綿毛で生まれ、数週間で斑点のある毛に換わります。",
+      "behavior": "冬から春にかけて流氷上に大きな繁殖集団をつくり、出産と育仔を行います。授乳期間は約12日と短く、その後母は仔を残して海へ戻ります。繁殖期以外は広い海域を回遊します。",
+      "foraging": "カペリンや極域のタラ類などの魚、オキアミ、甲殻類を食べます。潜水はふだん150 m以浅ですが、500 m前後まで潜る記録があります。",
+      "conservation": "IUCNでは準絶滅危惧（NT）に評価されています。海氷の減少、漁業との競合、混獲、狩猟が主な脅威です。",
+      "facts": [
+        "授乳期間は約12日で、アザラシの中でも特に短い部類に入ります。",
+        "出産期の流氷上には数万頭規模の集団ができることがあります。",
+        "仔の白い毛は数週間で抜け、斑点のある毛に変わります。"
+      ]
+    }
+  },
+  "hooded-seal": {
+    "zh-Hant": {
+      "overview": "冠海豹（Cystophora cristata）屬於海豹科冠海豹屬，分布於北大西洋的浮冰區，主要有格陵蘭、揚馬延與紐芬蘭三個繁殖區。成年雄性頭部有可膨脹的鼻囊，是牠們最著名的特徵。牠們是北大西洋體型較大的海豹之一。",
+      "appearance": "成體通常長 2.0–3.0 公尺、重 150–400 公斤，雄性明顯大於雌性。體色銀灰，身上散布不規則的深色斑塊，頭部與四肢顏色較深。雄性鼻部可膨起成黑色囊狀，並能將鼻中隔鼓出成紅色氣球狀。",
+      "behavior": "牠們多半獨居，但在繁殖季會形成鬆散的群體。雌性在浮冰上生產，哺乳期僅約四天，是哺乳動物中最短的之一。雄性會以膨脹的鼻囊與叫聲展示，爭取交配機會。",
+      "foraging": "以魚類、頭足類與甲殼類為食，能進行深潛。一般下潛 100–600 公尺，記錄到可達約 1000 公尺。牠們常在冰緣與深水區之間移動覓食。",
+      "conservation": "列為瀕危（EN），主要威脅包括海冰減少、漁業誤捕與獵捕。牠們對繁殖冰況的依賴，使族群對氣候變遷格外敏感。",
+      "facts": [
+        "雄性能把鼻中隔鼓出成一個紅色氣球，這是求偶展示的一部分。",
+        "哺乳期僅約四天，是哺乳動物中最短的之一。",
+        "牠們是北大西洋少數能潛到約一千公尺深的海豹。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "冠海豹（Cystophora cristata）是北大西洋的浮冰海豹，属海豹科冠海豹属，繁殖于格陵兰岛与扬马延岛之间以及纽芬兰外海。雄性拥有可膨胀的黑色鼻囊和头顶可鼓起的皮囊，是鳍足类中最奇特的性征之一。",
+      "appearance": "体长2.0–3.0米，体重150–400千克，雄性明显大于雌性。成年个体毛色蓝灰，背部和体侧散布不规则的深色斑块，面部黑色，雄性鼻部可膨大成球状。雄性头顶还有一个可充气的皮囊，膨胀时可覆盖吻部上方。",
+      "behavior": "冠海豹在春季于浮冰上结成松散群体繁殖，雄性通过鼓起鼻囊和头罩、发出脉冲声来争夺配偶。雌性在冰上产仔，哺乳期仅约四天，是鳍足类中最短的哺乳期之一。断奶后雌性很快再次交配，幼仔则独自在冰上停留一段时间。",
+      "foraging": "食谱包括鱼类、头足类和甲壳类，以较深水域的猎物为主。它们通常下潜100–600米，记录到约1000米的深度，是北极海豹中潜水最深的种类之一。长时间潜水时，它们依靠较高的血液和肌肉储氧能力维持。",
+      "conservation": "IUCN列为濒危（EN），主要威胁包括海冰减少、渔业误捕、捕猎和海洋污染。其繁殖和换毛高度依赖特定海域的浮冰，冰情变化对种群的影响尤为直接。",
+      "facts": [
+        "雄性冠海豹可以把鼻中隔鼓起，从一侧鼻孔吹出一个黑色气球状结构，用于展示和发声。",
+        "它的哺乳期仅约四天，幼仔靠高脂肪乳汁在极短时间内积累厚厚的脂肪。",
+        "冠海豹的潜水记录可达约1000米，在北极海豹中属于最深的一档。"
+      ]
+    },
+    "en": {
+      "overview": "The hooded seal (Cystophora cristata) is a large, deep-diving pack-ice seal of the North Atlantic, breeding in four main areas: off Newfoundland and the Gulf of St Lawrence, in the Davis Strait, at Jan Mayen, and in the Greenland Sea. It is the only species in the genus Cystophora, and adult males are among the most strikingly ornamented of all mammals. Its name refers to the inflatable nasal hood that mature males carry on top of the head.",
+      "appearance": "Adults are 2.0–3.0 m long and weigh 150–400 kg, with males much larger than females. The coat is silvery-grey with irregular dark blotches, and the muzzle and face are very dark, almost black, in adult males. Mature males also have a large, inflatable hood of skin on the forehead and, when excited, can extrude a bright red, balloon-like membrane from one nostril.",
+      "behavior": "Hooded seals are solitary at sea but form loose groups on the ice during the short, intense breeding season. Females give birth to a single pup and nurse it for only about four days, among the shortest known lactation periods of any mammal, before mating again and abandoning the pup. They migrate widely between breeding, moulting and feeding areas and can live about 25–35 years.",
+      "foraging": "They feed on fish, squid and crustaceans, hunting at great depths and often far offshore. Most dives are between 100 and 600 m, and they can reach depths of about 1,000 m, staying down for many minutes. They are powerful swimmers that can remain submerged for long periods.",
+      "conservation": "The hooded seal is assessed as Endangered (EN) on the IUCN Red List, reflecting serious declines in some breeding populations, particularly in the Greenland Sea. It is threatened by the loss of breeding ice with climate change, bycatch, hunting and the effects of ocean warming on its prey.",
+      "facts": [
+        "Mature males inflate a black, balloon-like hood on the forehead, which is thought to play a role in courtship and competition.",
+        "A male can also blow a bright red, inflated nasal membrane out of one nostril, a display unique among seals.",
+        "Hooded seal mothers nurse their pups for only about four days, after which the pup is left on the ice."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、北大西洋の流氷域に分布します。雄の鼻の上に膨らむ袋と、そこから突き出せる赤い膜が最大の特徴で、英名の「フード」もこれに由来します。",
+      "appearance": "体長2.0〜3.0 m、体重150〜400 kgほどで、雄は雌より大きく、鼻の袋がよく発達します。体は銀灰色に黒い斑点が散り、顔は暗色を帯びます。",
+      "behavior": "春の流氷上に集まって出産し、授乳期間は約4日と非常に短いです。雄は鼻の袋を膨らませ、赤い膜を突き出して誇示や音声に関連する行動を見せます。繁殖期以外は単独で広範囲を回遊します。",
+      "foraging": "魚類、イカ、甲殻類を食べ、深い海へも出て採食します。潜水は100〜600 m程度がふつうで、1,000 m近くまで潜る記録があります。",
+      "conservation": "IUCNでは絶滅危惧（EN）に評価されています。海氷の減少、漁業との混獲、狩猟が個体群に影響しています。",
+      "facts": [
+        "雄だけが鼻の袋を大きく膨らませ、赤い膜を突き出せます。",
+        "授乳期間は約4日で、鰭脚類の中でも最も短い部類です。",
+        "1,000 m近い深さまで潜った記録があります。"
+      ]
+    }
+  },
+  "bearded-seal": {
+    "zh-Hant": {
+      "overview": "鬍鬚海豹（Erignathus barbatus）屬於海豹科鬍鬚海豹屬，分布於北極淺海，是北極體型最大的海豹之一。牠們以濃密的鬍鬚聞名，並與海冰邊緣及底棲環境密切相關。",
+      "appearance": "成體通常長 2.0–2.5 公尺、重 200–400 公斤，雌性略大於雄性。身體厚實，頭部相對小，吻部寬鈍，密布粗長的鬍鬚。體色灰褐，腹部與臉部常帶紅褐色調。",
+      "behavior": "牠們多半獨居，分布密度低而活動範圍大。繁殖季在浮冰上進行，雌性在冰上生產與哺乳約兩到三週。雄性會在水下發出長而複雜的鳴唱，被形容如幽靈般的聲音。",
+      "foraging": "主食是底棲的雙殼類、蟹與蝦，也吃底棲魚類。多在 100 公尺以內覓食，記錄到可達約 300 公尺。牠們用鬍鬚在泥底探測獵物。",
+      "conservation": "列為近危（NT），主要威脅包括海冰減少與漁業誤捕。牠們對底棲環境的依賴，使海岸開發與拖網成為長期隱憂。",
+      "facts": [
+        "鬍鬚在泥底可作為觸覺器官，幫助牠們找到埋藏的獵物。",
+        "雄性的水下鳴唱可持續數分鐘，是北極水下音景的一部分。",
+        "牠們是北極體型最大的海豹之一，厚實的脂肪層有助於抵禦低溫。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "髯海豹（Erignathus barbatus）是环北极分布的大型海豹，属海豹科髯海豹属，栖息于北冰洋及邻近海域的浅水区。它以浓密的胡须和底栖取食方式著称，是北极熊和因纽特猎人重要的猎物。",
+      "appearance": "体长2.0–2.5米，体重200–400千克，雌雄体型接近，雌性略大。毛色灰褐至深褐，背部和体侧常有深浅不一的斑驳，面部胡须极长且浓密，呈明显簇状。身体较粗壮，头部相对较小，吻部宽而钝。",
+      "behavior": "髯海豹多独居，栖息在浅海和浮冰边缘，不结成大繁殖群。它们在浮冰上产仔，幼仔出生时披灰色胎毛，哺乳期约两到三周。繁殖期雄性会发出复杂的水下歌声，音调起伏婉转，常被形容为类似鸟鸣。",
+      "foraging": "食谱以蛤蜊、蟹类和虾等底栖无脊椎动物为主，取食时常用吸食方式把贝肉从壳中吸出。它们多在100米以浅的海底觅食，可下潜至约300米，靠敏感的胡须在泥沙中探测猎物。幼仔断奶后逐渐学会在海底定位和挖掘猎物。",
+      "conservation": "IUCN列为近危（NT），主要威胁是海冰减少、渔业误捕和油气开发，部分地区的捕猎也受到关注。由于分布广、研究难度大，其全球种群趋势仍存在较大不确定性。",
+      "facts": [
+        "髯海豹的胡须密度和长度在鳍足类中名列前茅，能感知海底猎物留下的细微水流。",
+        "雄性髯海豹的歌声结构复杂，可连续数分钟变化音调，在冰下传播很远。",
+        "它常用吸食的方式取食蛤蜊，把贝肉从壳中吸出而不必咬碎外壳。"
+      ]
+    },
+    "en": {
+      "overview": "The bearded seal (Erignathus barbatus) is the largest seal of the Arctic, named for its dense, bushy whiskers. It is the only species in the genus Erignathus and is closely tied to the shallow, seasonally ice-covered continental shelves of the Arctic Ocean. It is a solitary, bottom-feeding seal that is celebrated for the elaborate underwater songs of males.",
+      "appearance": "Adults are 2.0–2.5 m long and weigh 200–400 kg, with a heavy, barrel-shaped body and a relatively small head. The coat is grey-brown and, unusually among seals, shows no strong pattern, while the most distinctive feature is the thick, white, pom-pom-like cluster of whiskers on the muzzle. Females are slightly larger than males, a reversal of the pattern seen in many seals.",
+      "behavior": "Bearded seals are usually solitary and maintain large territories around their breathing holes, where they haul out to rest. Females give birth to a single pup on the ice in spring, and weaning takes only about three weeks. Males produce long, complex underwater trills and moans during the breeding season, which carry far through the ice-covered water, and the seals can live about 25–30 years.",
+      "foraging": "They are benthic feeders, using their stout whiskers and powerful suction to find and extract clams, crabs and shrimps from the seafloor. They forage mostly in water less than 100 m deep, though dives to about 300 m have been recorded. Their diet is unusual among seals in being dominated by bottom-dwelling invertebrates rather than fish.",
+      "conservation": "The bearded seal is assessed as Near Threatened (NT) because of the projected loss of its sea-ice habitat, although it remains widespread and reasonably numerous. Other threats include bycatch in fishing gear, hunting by indigenous communities, and disturbance from shipping and industrial activity.",
+      "facts": [
+        "Males produce long, warbling underwater songs that have earned the species the nickname sea canary.",
+        "Its thick, bushy whiskers are the most conspicuous of any seal and help it detect prey on the dark seafloor.",
+        "Unlike most seals, bearded seals feed mainly on clams and other bottom-dwelling invertebrates, which they suck out of the sediment."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、北極海の浅い沿岸域から大陸棚にかけて広く分布します。口の周りの長いひげと、北極にすむアザラシでは最大級の体を持つことが特徴です。",
+      "appearance": "体長2.0〜2.5 m、体重200〜400 kgほどで、北極にすむアザラシとしては大型です。灰褐色の体に、口の周りから伸びる長く硬いひげがよく目立ちます。",
+      "behavior": "ふだんは単独で行動し、海氷の上や浅い海底で休みます。繁殖期には雄が水中で長い歌のような鳴き声を発し、これが縄張りや配偶者を巡る誇示に関わると考えられています。出産は春の海氷上で行われます。",
+      "foraging": "貝類、カニ、エビなどの底生動物を主に食べます。ひげで海底を探り、吸い込むようにして餌を取る採食法が知られ、潜水はふだん100 m以浅ですが、300 m前後に達することもあります。",
+      "conservation": "IUCNでは準絶滅危惧（NT）に評価されています。海氷の減少と、狩猟や混獲、船舶の増加が懸念されています。",
+      "facts": [
+        "口の周りの長いひげは、海底の餌を探る感覚器として働きます。",
+        "雄は水中で長く複雑な歌を歌うように鳴きます。",
+        "北極にすむアザラシの中では最大の種です。"
+      ]
+    }
+  },
+  "grey-seal": {
+    "zh-Hant": {
+      "overview": "灰海豹（Halichoerus grypus）屬於海豹科灰海豹屬，分布於北大西洋，分為波羅的海、東北大西洋與西北大西洋三個族群。學名意為「鉤鼻的海豬」，指其雄性的長吻。牠們是英國與波羅的海沿岸常見的大型海豹。",
+      "appearance": "成體通常長 1.8–2.6 公尺、重 150–350 公斤，雄性明顯大於雌性。雄性吻部高拱、呈羅馬鼻，頸部有皺褶；雌性吻部較平直。毛色由銀灰到深褐，斑紋變化大。",
+      "behavior": "牠們在繁殖季形成聚集，雄性會佔據領域並爭取交配機會。雌性在陸上生產，哺乳約三週，之後幼崽換毛並獨立。牠們常在同一處海灘多年繁殖，形成穩定的繁殖群。",
+      "foraging": "以魚類為主，也吃頭足類與甲殼類。多在 30–70 公尺覓食，記錄到可達約 300 公尺。牠們會進行數十至數百公里的覓食旅行。",
+      "conservation": "目前列為無危（LC），多數族群穩定或成長。主要威脅包括漁業互動、疾病與繁殖地干擾。",
+      "facts": [
+        "雄性吻部高拱，學名 Halichoerus grypus 意為鉤鼻的海豬。",
+        "牠們的繁殖群常在同一處海灘延續數十年。",
+        "灰海豹與港海豹在英國沿岸常共域，但灰海豹體型更大、吻部更長。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "灰海豹（Halichoerus grypus）是北大西洋沿岸的大型海豹，属海豹科灰海豹属，分布于波罗的海、英国、冰岛、挪威和加拿大东部。它与港海豹同域分布，但体型更大、吻部更长，属名直译意为钩鼻的海猪，指的是雄性隆起的鼻梁。",
+      "appearance": "体长1.8–2.6米，体重150–350千克，雄性明显大于雌性。毛色从银灰到深褐不等，雄性的深色斑块较少、对比更弱，雌性斑点更密，幼仔出生时披白色胎毛。雄性鼻梁长而隆起，呈罗马鼻的轮廓，是判断性别的重要特征。",
+      "behavior": "灰海豹在秋季至冬季于岸滩或冰上结成繁殖群，雌性产仔后哺乳约三周，期间雄性在附近争夺交配机会。它们不形成稳定的配偶关系，雄性之间通过冲撞和撕咬建立等级。繁殖季结束后群体分散到近海觅食，并在一段时间后集中换毛。",
+      "foraging": "食谱包括鱼类、头足类和甲壳类，以底栖和中上层鱼类为主，个体间食性差异较大。它们多在30–70米水层捕食，可下潜至约300米，潜水时间通常为几分钟。捕食时常在水底附近活动，也会追随鱼群进入较深水域。",
+      "conservation": "IUCN列为无危（LC），全球种群在数十万头量级并总体增长，但渔业误捕、藻华和疾病仍是局部威胁。在英国等地，灰海豹与渔业和旅游业的冲突管理是保护工作的重点。",
+      "facts": [
+        "灰海豹的属名意为钩鼻的海猪，指雄性长而隆起的鼻梁，与它粗壮的体型相呼应。",
+        "幼仔出生时披白色胎毛，约三周哺乳后断奶，脱换胎毛后独自留在岸上数周。",
+        "灰海豹曾因皮毛和油脂被大量猎捕，20世纪后期在多国保护下明显恢复。"
+      ]
+    },
+    "en": {
+      "overview": "The grey seal (Halichoerus grypus) is a large true seal of the North Atlantic, found in three main populations around the British Isles and adjacent Europe, in the Baltic Sea, and on the east coast of Canada. It is the only species in the genus Halichoerus, a name that means hook-nosed sea pig. It is now one of the most abundant large predators in the North Atlantic.",
+      "appearance": "Adults are 1.8–2.6 m long and weigh 150–350 kg, with males substantially larger and heavier than females. Males have a distinctive convex, Roman profile to the muzzle, while females have a straighter, more slender face. The coat is grey with irregular dark blotches that vary greatly between individuals, and pups are born in a fluffy white lanugo.",
+      "behavior": "Grey seals are highly colonial, breeding on remote beaches, rocky shores and sea caves, with males competing for access to groups of females. Females give birth to a single white pup in autumn or winter and nurse it for about three weeks, during which the mother fasts and the pup puts on weight rapidly. After weaning and moulting, the seals disperse to sea to feed, and they can live 25–35 years.",
+      "foraging": "They feed mainly on fish, along with squid and crustaceans, and are capable of taking a wide range of species depending on local availability. Most dives are between about 30 and 70 m, though they can reach roughly 300 m and stay down for several minutes. They often hunt near the seafloor as well as in mid-water.",
+      "conservation": "The grey seal is assessed as Least Concern (LC), and populations in much of its range are stable or increasing. Conflicts with fisheries, bycatch, disturbance and, in the Baltic, pollution and habitat change remain the main concerns.",
+      "facts": [
+        "Its scientific name, Halichoerus grypus, means hook-nosed sea pig.",
+        "Grey seal milk is so rich in fat that pups can gain around 1.5–2 kg a day and more than double their birth weight in about three weeks.",
+        "Around 40 percent of the world's grey seals breed around the British Isles."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、北大西洋の沿岸とバルト海に分布します。雄の鼻梁が高く「ローマ鼻」と呼ばれる独特の横顔を持ち、秋に陸上で繁殖する点が特徴です。",
+      "appearance": "体長1.8〜2.6 m、体重150〜350 kgほどで、雄は雌より大きく、鼻梁がはっきりと盛り上がります。毛色は灰色から褐色で、暗色の斑点が散り、仔は白い綿毛で生まれます。",
+      "behavior": "秋に海岸や島の繁殖地に集まり、出産と育仔を行います。仔は約3週間で白い毛から斑点のある毛に換わり、その後海へ入ります。繁殖期以外は広範囲を回遊し、ふだんは単独か小さな群れで過ごします。",
+      "foraging": "魚類、イカ、甲殻類を食べ、沿岸から大陸棚で採食します。潜水はふだん30〜70 m程度で、300 m前後に達することもあります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。漁業との競合や混獲、船舶の攪乱が地域的な脅威です。",
+      "facts": [
+        "雄の高い鼻梁は「ローマ鼻」と呼ばれ、雌には目立ちません。",
+        "仔は白い綿毛で生まれ、約3週間かけて換毛します。",
+        "バルト海の個体群はしばしば別亜種として区別されます。"
+      ]
+    }
+  },
+  "mediterranean-monk-seal": {
+    "zh-Hant": {
+      "overview": "地中海僧海豹（Monachus monachus）屬於海豹科僧海豹屬，分布於地中海、愛琴海與東北大西洋部分海域。牠們是全球最稀有的鰭足類之一，族群僅存數百隻。與其他海豹不同，牠們偏好隱蔽的海洞與岩岸。",
+      "appearance": "成體通常長 2.0–2.5 公尺、重 200–300 公斤，雄性略大。體色深褐至近黑，腹部常有明顯的淺色斑塊。頭部圓，吻部短，沒有外耳殼。",
+      "behavior": "牠們多半獨居或成小群，對人類活動高度敏感。雌性在海洞內的岩台上生產，哺乳數週。牠們會避開開放的沙灘，選擇難以接近的洞穴休息與育幼。",
+      "foraging": "以魚類與頭足類為食，章魚是重要食物之一。多在沿岸淺水覓食，一般下潛不到 100 公尺，記錄到可達約 200 公尺。牠們常在夜間或清晨活動，以避開人類干擾。",
+      "conservation": "列為易危（VU），主要威脅包括漁業誤捕、棲地破壞與人類干擾。保育工作聚焦於海洞保護、減少誤捕與族群監測。",
+      "facts": [
+        "牠們偏好海洞而非開放沙灘，育幼幾乎都在洞穴內進行。",
+        "全球族群僅存數百隻，是極度稀有的鰭足類。",
+        "學名 Monachus 意指獨居者，呼應牠們隱僻的生活習性。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "地中海僧海豹（Monachus monachus）是地中海和东北大西洋的僧海豹，属海豹科僧海豹属，现存种群主要分布在东地中海和西非毛里塔尼亚沿海。它是分布最稀少、受威胁最严重的鳍足类之一，历史上曾见于黑海和西非的大片海岸。",
+      "appearance": "体长2.0–2.5米，体重200–300千克，雌雄体型相近，雄性略大。毛色深褐至近黑，腹部常有一块浅色斑，雄性头顶常有浅色斑块，幼仔出生时披深色胎毛。身体粗壮，头部圆，吻部短而宽，适合在岩洞中活动。",
+      "behavior": "僧海豹多独居，常在难以进入的海蚀洞中休息和产仔，对人类活动十分警觉。雌性在洞穴内产仔，哺乳期约六到八周，幼仔出生后数周才下水。它们不进行长距离迁徙，个体活动范围相对固定，繁殖率低。",
+      "foraging": "食谱以鱼类和头足类为主，包括章鱼、鱿鱼和岩礁鱼类，多在浅海岩礁和洞穴附近捕食。它们通常在100米以浅的水层觅食，可下潜至约200米。捕食多在夜间或清晨进行，以避开人类干扰。",
+      "conservation": "IUCN列为易危（VU），全球种群约700–800头，主要威胁是渔业误捕、洞穴干扰、海岸开发和海洋污染。保护区网络、渔具改造和社区参与是其恢复的主要手段。",
+      "facts": [
+        "古希腊钱币上曾出现僧海豹的形象，它在地中海文化中被视为受神灵保护的动物。",
+        "僧海豹习惯在隐蔽的海蚀洞中产仔，人类靠近洞穴会显著增加弃仔风险。",
+        "20世纪中期以前，它的分布遍及地中海、黑海和西非海岸，如今仅在少数区域存活。"
+      ]
+    },
+    "en": {
+      "overview": "The Mediterranean monk seal (Monachus monachus) is one of the world's rarest seals, surviving in the eastern Mediterranean, the Aegean and a small part of the northeastern Atlantic. It is one of two living monk seals and the only one found in the Mediterranean, where it has been known since antiquity. Unlike most seals, it raises its pups in sea caves rather than on open beaches or ice.",
+      "appearance": "Adults are 2.0–2.5 m long and weigh 200–300 kg, with a robust body and a rounded head. The coat is dark brown to grey-black, often with lighter mottling, and adult males typically have a conspicuous white patch on the belly. Pups are born with a dark, woolly coat and a pale patch on the belly.",
+      "behavior": "Mediterranean monk seals are largely solitary and extremely shy, hauling out in isolated sea caves and on remote beaches. Females give birth to a single pup in a cave, and the mother stays close for several weeks, nursing the pup in the shelter of the cave. They are non-migratory, and they can live about 20–30 years.",
+      "foraging": "They feed on fish and octopus, hunting in shallow coastal waters and around rocky reefs. Most dives are shallower than 100 m, though they can reach about 200 m. They often return to the same caves to rest between foraging trips.",
+      "conservation": "The Mediterranean monk seal is assessed as Vulnerable (VU), with a population of roughly 700–1,000 animals. It is threatened by entanglement in fishing gear, deliberate killing by fishers, disturbance of its caves, pollution and coastal development, and its recovery depends on strict protection of breeding caves.",
+      "facts": [
+        "It is one of the rarest seals in the world, with a population of less than a thousand animals.",
+        "It raises its pups in sea caves, a habit that makes it highly sensitive to human disturbance.",
+        "The species has been known in the Mediterranean since ancient times and appears in classical art and literature."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、地中海とその周辺、北東大西洋の一部に分布します。洞窟をすみかとする独特の生活と、世界でもっとも危機にある鰭脚類の一つとして知られます。",
+      "appearance": "体長2.0〜2.5 m、体重200〜300 kgほどで、暗褐色から灰褐色の体を持ちます。仔は黒い羊毛状の毛で生まれ、腹部に白い斑があることがあります。",
+      "behavior": "海食洞や岩陰を休み場・出産場として利用し、人前に出ることは少ないです。出産は洞窟内で行われ、ふつう1頭の仔を産みます。単独性が強く、行動圏は比較的小さいとされます。",
+      "foraging": "魚類やタコなどを食べ、沿岸の浅い海底で採食します。潜水はふだん100 m以浅で、200 m前後に達することもあります。",
+      "conservation": "IUCNでは脆弱（VU）に評価され、個体数は約700頭とされています。洞窟の攪乱、漁網への混獲、生息地の消失が主な脅威です。",
+      "facts": [
+        "出産と育仔は海食洞の中で行われることが多いです。",
+        "仔は黒い羊毛状の毛を持って生まれます。",
+        "かつては地中海の広い範囲に分布していました。"
+      ]
+    }
+  },
+  "hawaiian-monk-seal": {
+    "zh-Hant": {
+      "overview": "夏威夷僧海豹（Neomonachus schauinslandi）屬於海豹科新僧海豹屬，是夏威夷群島的特有種。牠們主要棲息於西北夏威夷群島的珊瑚環礁，是分布最侷限的僧海豹。族群數量在二十世紀後半大幅下降。",
+      "appearance": "成體通常長 2.1–2.4 公尺、重 150–270 公斤，雌性略大於雄性。體色銀灰至深褐，背部較深、腹部較淺。頭部圓，眼睛大，吻部短。",
+      "behavior": "牠們多半獨居，但在少數環礁會形成較密集的群體。雌性在沙灘上生產與哺乳，哺乳期約五到六週。牠們對干擾敏感，會因人類接近而放棄休息或育幼。",
+      "foraging": "以魚類、頭足類與甲殼類為食，多在珊瑚礁與外礁斜坡覓食。一般下潛 60–100 公尺，記錄到可達約 500 公尺。牠們常在夜間覓食，以避開白天的高溫。",
+      "conservation": "列為易危（VU），主要威脅包括漁具纏繞、食物競爭、母獸攻擊幼崽與弓形蟲等疾病。族群近年靠積極保育略有回升，但仍不穩定。",
+      "facts": [
+        "牠們是夏威夷群島的特有種，分布範圍僅限於此。",
+        "珊瑚環礁的淺灘是牠們休息與育幼的主要場所。",
+        "漁具纏繞與幼崽營養不良，是近年族群下降的主因之一。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "夏威夷僧海豹（Neomonachus schauinslandi）是夏威夷群岛特有的僧海豹，属海豹科新僧海豹属，主要分布在西北夏威夷群岛。它是现存唯一生活在热带海域的僧海豹，也是夏威夷州的州兽。",
+      "appearance": "体长2.1–2.4米，体重150–270千克，雌性通常略大于雄性。成体背部深灰褐，腹部浅灰至乳白，毛色随年龄和换毛变化，幼仔出生时披黑色胎毛。头部宽圆，眼睛较大，吻部短，适应在珊瑚礁和沙洲间活动。",
+      "behavior": "夏威夷僧海豹多独居，在沙滩和珊瑚礁上休息、换毛和产仔，雌性每胎一仔，哺乳期约五到六周。它们不结成大群，个体间通过叫声和气味识别，母兽与幼仔保持紧密联系。繁殖没有严格的季节限制，一年中多个月份都可记录到新生幼仔。",
+      "foraging": "食谱包括鱼类、头足类和甲壳类，章鱼和龙虾是常见猎物，多在礁坡和较深水域捕食。它们通常下潜60–100米，可至约500米，一次潜水可持续数分钟至十余分钟。捕食多在夜间进行，白天则在浅水或岸上休息。",
+      "conservation": "IUCN列为易危（VU），种群约1500–1600头，主要威胁包括渔业误捕、海洋废弃物缠绕、食物竞争和疾病。美国依据濒危物种法将其列为濒危物种，并实施个体健康干预和栖息地保护。",
+      "facts": [
+        "夏威夷僧海豹是夏威夷州的州兽，也是当地文化中的传统象征。",
+        "幼仔断奶时体重可达出生时的两倍以上，随后要独自学习捕食。",
+        "它是世界上最濒危的鳍足类之一，种群数量在20世纪后期一度持续下降。"
+      ]
+    },
+    "en": {
+      "overview": "The Hawaiian monk seal (Neomonachus schauinslandi) is the only seal native to Hawaii and one of the most endangered marine mammals in the world. It is found mainly in the northwestern Hawaiian Islands, with a small and growing number around the main Hawaiian Islands. It is one of two living monk seals, the other being the Mediterranean species.",
+      "appearance": "Adults are 2.1–2.4 m long and weigh 150–270 kg, with a plump body and a broad, rounded head. The coat is grey to brownish above and paler below, and many animals develop reddish or greenish patches from algae growing on the fur. The eyes are large and dark, and the muzzle is short and blunt.",
+      "behavior": "Hawaiian monk seals are generally solitary, though they gather in loose groups on beaches and reefs to rest and moult. Females give birth to a single pup on a beach and nurse it for about five to six weeks, during which the mother fasts and loses a great deal of weight. They do not migrate, and they can live about 25–30 years.",
+      "foraging": "They feed on fish, squid and crustaceans, foraging on coral reefs, over sandy bottoms and in deeper water. Most dives are between about 60 and 100 m, though they can reach roughly 500 m. They often hunt at night as well as by day, when many reef animals are active.",
+      "conservation": "The Hawaiian monk seal is assessed as Vulnerable (VU), with a population of around 1,600 animals. It faces entanglement in fishing gear, intentional killing, disturbance, disease and low juvenile survival, and intensive conservation work including vaccination, disentanglement and relocation has helped slow its decline.",
+      "facts": [
+        "It is the only seal that naturally occurs in Hawaii.",
+        "Nursing mothers fast for about five to six weeks, losing a large share of their body weight while the pup grows.",
+        "Young seals are especially vulnerable to tiger sharks, a major cause of mortality."
+      ]
+    },
+    "ja": {
+      "overview": "ハワイ諸島だけに生息する固有のアザラシで、主に北西ハワイ諸島で繁殖します。熱帯の海にすむ数少ないアザラシの一つで、砂浜で休む姿が親しまれています。",
+      "appearance": "体長2.1〜2.4 m、体重150〜270 kgほどで、銀灰色から褐色の体を持ちます。体はやや細長く、頭部は丸みがあり、外耳介はありません。",
+      "behavior": "ふだんは単独で行動し、砂浜や浅い礁で休みます。出産と育仔は主に北西ハワイ諸島の砂浜で行われ、母は仔を連れて浅い水域で過ごします。繁殖期以外は島々の間を広く回遊します。",
+      "foraging": "魚類、イカ、甲殻類を食べ、珊瑚礁の斜面や外洋で採食します。潜水はふだん60〜100 m程度で、500 m前後まで潜る記録もあります。",
+      "conservation": "IUCNでは脆弱（VU）に評価され、個体数はおよそ1,600頭とされています。漁具への絡まり、餌資源の不足、疾病、サメによる捕食が主な脅威です。",
+      "facts": [
+        "ハワイ諸島にだけ生息する固有種です。",
+        "主な繁殖地は人の住まない北西ハワイ諸島の砂浜です。",
+        "若い個体の死亡率が高く、個体群の回復を妨げています。"
+      ]
+    }
+  },
+  "caribbean-monk-seal": {
+    "zh-Hant": {
+      "overview": "加勒比僧海豹（Neomonachus tropicalis）曾分布於加勒比海與墨西哥灣，是當地唯一的僧海豹。牠們在十九世紀仍常見於島嶼與礁區，卻在二十世紀中葉後消失。最後一次確切記錄一般認為是在一九五二年的塞拉尼亞淺灘。",
+      "appearance": "成體通常長 2.0–2.4 公尺、重 170–270 公斤。體色呈褐至灰褐，腹部較淺，曾被描述為帶有黃色調。牠們的頭部圓、吻部短，與其他僧海豹相似。",
+      "behavior": "牠們多半在淺水礁區與沙灘活動，性情被早期觀察者形容為溫和而不怕人。雌性在沙灘上生產與哺乳，但詳細的繁殖行為幾乎沒有系統記錄。牠們確切的社會結構與叫聲，隨著滅絕而永遠成謎。",
+      "foraging": "以魚類、頭足類與甲殼類為食，在礁區與淺海覓食。潛水行為幾乎沒有科學記錄。牠們的覓食生態多半只能從胃內容物與早期描述推測。",
+      "conservation": "已被列為滅絕（EX）。十九世紀至二十世紀的商業捕獵、漁業衝突與棲地破壞使族群崩解，最後一次確認記錄在二十世紀中葉。牠們是近代少數因人類活動而滅絕的鰭足類之一。",
+      "facts": [
+        "最後一次確認的記錄，一般認為是一九五二年在塞拉尼亞淺灘目擊的一小群個體。",
+        "牠們曾被大量捕獵以取得油脂與毛皮，族群因此迅速崩解。",
+        "目前全球博物館仍保存少量標本，是研究這個物種的主要材料。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "加勒比僧海豹（Neomonachus tropicalis）曾分布于加勒比海和墨西哥湾，是僧海豹类中分布最靠东的种类之一。它与夏威夷僧海豹亲缘关系最近，如今已经灭绝，只留下少量标本和航海记录。",
+      "appearance": "体长2.0–2.4米，体重170–270千克，是三种僧海豹中体型较小的一种。毛色呈深褐至灰褐，腹部较浅，吻部短而宽，头部圆钝，适合在热带浅海活动。由于标本稀少，其外形细节只能依靠早期描述和剥制标本复原。",
+      "behavior": "加勒比僧海豹多在沙洲、礁石和浅海洞穴附近休息，性情被认为较为温顺，对人类缺乏戒心。它们在沙滩上集结，繁殖季节和产仔地点主要来自早期航海者的零散记录。群体规模曾相当可观，但具体的社会结构已无法确证。",
+      "foraging": "食谱推测以鱼类、头足类和甲壳类为主，在浅海礁区觅食。由于缺乏直接观察，其潜水深度和捕食方式几乎没有可靠记录，只能参考近缘的僧海豹。它们多在沿岸水域活动，很少远离陆地。",
+      "conservation": "IUCN红色名录将其列为灭绝（EX），最后一次可靠记录在1952年，美国于2008年正式确认其灭绝。长期猎捕、渔业竞争、栖息地干扰和人类活动被认为是其消失的主要原因。",
+      "facts": [
+        "哥伦布第二次航行时，船队曾在牙买加附近遇到大量僧海豹，船员记录下它们成群躺在沙滩上的景象。",
+        "1952年之后再也没有确凿的活体记录，2008年美国国家海洋渔业局正式宣布其灭绝。",
+        "它是近代少数几种被确认灭绝的鳍足类之一，标本数量很少，散落在世界各地的博物馆中。"
+      ]
+    },
+    "en": {
+      "overview": "The Caribbean monk seal (Neomonachus tropicalis) was a true seal of the Caribbean Sea and the Gulf of Mexico, and the only seal native to that region. It was one of three monk seals, and genetic work has shown that it was most closely related to the Hawaiian monk seal, from which it split several million years ago. It is now extinct, having disappeared in the middle of the 20th century.",
+      "appearance": "Adults were about 2.0–2.4 m long and weighed 170–270 kg, with a large, robust body and a broad head. The coat was brownish-grey to yellowish-white, often with a reddish tinge, and the muzzle was relatively short and wide. Pups are thought to have been born with a dark coat, unlike the white lanugo of many cold-water seals.",
+      "behavior": "Caribbean monk seals were documented in small groups, hauling out on sandy beaches, rocky shores and low islands to rest and breed. Females gave birth to a single pup, and the species appears to have bred in scattered locations across the Caribbean. They were described by early naturalists as tame and curious, a trait that made them easy to hunt.",
+      "foraging": "They fed on fish, squid and crustaceans in the shallow waters of reefs and lagoons. Little is documented about their diving behaviour, though as coastal seals they probably fed in relatively shallow water. Their foraging likely took place near the reefs, seagrass beds and sandy flats they inhabited.",
+      "conservation": "The Caribbean monk seal was assessed as Extinct (EX) on the IUCN Red List, with the last confirmed sighting in 1952. It was hunted for its oil and skin from the 18th century onward, and the small, scattered population could not withstand the pressure, so it was formally declared extinct in 2008.",
+      "facts": [
+        "It was the only seal native to the Caribbean Sea and the Gulf of Mexico.",
+        "The last confirmed sighting was in 1952 at Serranilla Bank, between Jamaica and Honduras.",
+        "It was formally declared extinct in 2008, after repeated surveys failed to find any survivors."
+      ]
+    },
+    "ja": {
+      "overview": "かつてカリブ海とメキシコ湾に分布していたアザラシで、アザラシ科の絶滅種です。人為的な捕獲と生息地の攪乱により、20世紀半ばに姿を消しました。",
+      "appearance": "体長2.0〜2.4 m、体重170〜270 kgほどと推定され、ずんぐりした体と丸い頭を持っていました。毛色は褐色から灰褐色で、腹部は淡かったと記録されています。",
+      "behavior": "単独か小さな群れで暮らし、浅い礁や砂州を休み場にしていたと考えられています。出産や育仔の詳細はほとんど記録が残っておらず、生態には不明な点が多いままです。",
+      "foraging": "魚類、イカ、甲殻類を食べていたと推定されています。潜水行動についての記録はほとんど残っていません。",
+      "conservation": "IUCNでは絶滅（EX）とされ、1952年の確認を最後に目撃されていません。18〜19世紀に油や皮を目的とした捕獲が繰り返され、個体群は回復しないまま絶滅しました。",
+      "facts": [
+        "最後に確認されたのは1952年のことです。",
+        "2008年に絶滅したものとして扱われるようになりました。",
+        "捕獲圧が絶滅の主な原因とされています。"
+      ]
+    }
+  },
+  "northern-elephant-seal": {
+    "zh-Hant": {
+      "overview": "北象海豹（Mirounga angustirostris）屬於海豹科象海豹屬，分布於東北太平洋，繁殖地主要在加州與墨西哥外海的島嶼。牠們是體型最大的鰭足類之一，雄性與雌性差異極大。族群在二十世紀初一度瀕臨滅絕，後來大幅恢復。",
+      "appearance": "成體通常長 2.5–5.0 公尺、重 400–2300 公斤，雄性遠大於雌性。雄性鼻部可膨大成明顯的長鼻，用以共鳴與展示。體色灰褐，成年雄性頸胸部皮膚厚而粗糙。",
+      "behavior": "雄性在繁殖季會佔據海灘並激烈爭鬥，形成一雄多雌的繁殖群。雌性在陸上生產與哺乳約一個月，雄性在這段期間幾乎不進食。牠們每年有數個月在海上覓食，之後才回到陸上換毛。",
+      "foraging": "以深海魚類與頭足類為食，是出色的深潛者。一般下潛 300–800 公尺，記錄到可達約 1700 公尺。雌性與雄性的遷移路線與覓食區域有明顯差異。",
+      "conservation": "目前列為無危（LC），族群自二十世紀初的極低點恢復至十多萬隻。主要威脅包括漁業誤捕、船隻撞擊與氣候變遷。",
+      "facts": [
+        "雄性體重可達雌性的數倍，是脊椎動物中雌雄體型差異最大的例子之一。",
+        "二十世紀初族群一度僅剩極少數，後來恢復到十多萬隻。",
+        "牠們能潛到約一千七百公尺，是深潛能力最強的海豹之一。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "北象海豹（Mirounga angustirostris）是东北太平洋的大型海豹，属海豹科象海豹属，繁殖于加利福尼亚和下加利福尼亚沿岸岛屿。雄性拥有可膨胀的鼻囊，体型远大于雌性，是鳍足类中雌雄差异最悬殊的种类之一。",
+      "appearance": "体长2.5–5.0米，体重400–2300千克，雄性可达雌性的三到四倍。成年雄性颈部和胸部皮肤粗糙增厚，鼻部可膨大成肉质长鼻，雌性体型较纤细、毛色较浅。毛色灰褐，换毛后偏银灰，眼睛大而圆，适应深水弱光环境。",
+      "behavior": "北象海豹在冬季于岸滩结成繁殖群，雄性通过激烈的冲撞和撕咬争夺等级和交配机会。雌性在沙滩上产仔，哺乳期约四周，期间雄性持续禁食。繁殖季结束后，个体分散到北太平洋觅食，秋季再返回繁殖地。",
+      "foraging": "食谱以深海鱼类和头足类为主，猎物多分布在弱光的中深层水域。它们通常下潜300–800米，记录到约1700米的深度，单次潜水可持续十余分钟至近一小时。雌性在繁殖后的摄食洄游中每天长时间潜水，睡眠时间很短。",
+      "conservation": "IUCN列为无危（LC），19世纪因油脂猎捕一度濒临灭绝，20世纪在保护下恢复到十余万头。主要威胁包括渔业误捕、船只撞击、海洋废弃物和繁殖地干扰。",
+      "facts": [
+        "北象海豹在19世纪被大量猎杀取油，种群一度只剩极少数个体，是遗传瓶颈的经典案例。",
+        "雄性鼻囊可以膨大并发出响亮的脉冲声，在繁殖群中传播很远。",
+        "繁殖季雄性可连续数周不进食，依靠此前积累的脂肪维持争斗和求偶。"
+      ]
+    },
+    "en": {
+      "overview": "The northern elephant seal (Mirounga angustirostris) is the largest seal of the Northern Hemisphere, breeding on islands and beaches from Baja California to northern California. It is one of two elephant seals and is famous for the enormous size difference between the sexes and for the deep, long dives it makes in the eastern North Pacific. It is also a celebrated conservation success, having recovered from a population reduced to a few dozen animals.",
+      "appearance": "Adult males can reach about 5 m and 2,300 kg, while females are much smaller at roughly 2.5–3.5 m and 400–900 kg. Both sexes are grey-brown, but adult males are scarred and calloused around the neck and chest from fighting, and mature males have a large, trunk-like proboscis. Females lack the proboscis and are far more slender.",
+      "behavior": "Northern elephant seals come ashore in winter to breed, with males fighting for dominance and access to harems while females give birth and nurse their pups. Mothers fast throughout the roughly four-week nursing period, and the pups, born black, are weaned abruptly before the females mate again and return to sea. The seals spend most of the rest of the year at sea, migrating thousands of kilometres, and they can live about 20 years, with males often closer to 14.",
+      "foraging": "They feed on deep-sea fish and squid, hunting in the dark, cold waters of the eastern Pacific. Most dives are 300–800 m, but they can reach depths of about 1,700 m and stay submerged for up to two hours. They are among the most accomplished divers of any air-breathing animal.",
+      "conservation": "The northern elephant seal is assessed as Least Concern (LC), with a population now well over 100,000 animals. It is protected throughout its range, though it still faces entanglement, ship strikes, disturbance and the effects of climate change on its prey.",
+      "facts": [
+        "The species was reduced to perhaps a few dozen animals by 19th-century sealing, and the entire species passed through a genetic bottleneck so severe that all living animals are extremely closely related.",
+        "Males can weigh more than five times as much as females, one of the most extreme size differences among mammals.",
+        "At sea they sleep for only about two hours a day, in brief naps taken during deep dives."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、北東太平洋のカリフォルニアからメキシコにかけての島々で繁殖します。雄の大きな鼻と、鰭脚類でも際立つ雌雄差を持つことで知られます。",
+      "appearance": "体長2.5〜5.0 m、体重400〜2,300 kgほどで、雄は雌よりはるかに大きく、鼻が長く垂れ下がります。成獣の毛色は灰色から褐色で、繁殖期には傷跡や皮膚の剥離が目立ちます。",
+      "behavior": "冬から春にかけて島々の浜辺に集まり、雄どうしが激しく争って繁殖権を巡ります。雌は1頭の仔を産み、授乳期間は約1か月です。繁殖期の雄は長期間ほとんど餌を取らずに過ごします。",
+      "foraging": "深海魚やイカを食べ、外洋を長く回遊します。潜水はふだん300〜800 m、深いときは1,700 m近くに達する記録があります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。19世紀末に狩猟で激減しましたが、その後の保護によって回復しました。",
+      "facts": [
+        "19世紀末には100頭未満まで減ったとされ、その後回復しました。",
+        "雄の体重は雌の数倍に達することがあります。",
+        "1,700 m近い深さまで潜る記録があります。"
+      ]
+    }
+  },
+  "southern-elephant-seal": {
+    "zh-Hant": {
+      "overview": "南象海豹（Mirounga leonina）屬於海豹科象海豹屬，分布於亞南極與南極島嶼，是現存體型最大的鰭足類。雄性可重達三公噸以上，遠大於雌性。牠們是南大洋生態系的重要成員。",
+      "appearance": "成體通常長 2.5–5.8 公尺、重 400–3700 公斤，雄性體型遠超雌性。雄性鼻部膨大，形成可共鳴的長鼻。體色灰褐，雄性頸部皮膚厚實且布滿爭鬥留下的疤痕。",
+      "behavior": "雄性在繁殖季於海灘上建立領域並爭鬥，控制一群雌性。雌性生產後哺乳約三到四週，之後幼崽獨自換毛。牠們每年有長時間在海上覓食，僅在繁殖與換毛時上岸。",
+      "foraging": "以頭足類與魚類為食，能進行極深的潛水。一般下潛 300–800 公尺，記錄到可達約 2000 公尺。牠們會在南大洋進行長距離遷移，部分個體可游數千公里。",
+      "conservation": "目前列為無危（LC），全球族群約數十萬隻。主要威脅包括漁業競爭、棲地干擾與氣候變遷對獵物分布的影響。",
+      "facts": [
+        "雄性體重可超過三公噸，是現存最大的鰭足類。",
+        "牠們能在南大洋連續遷移數千公里。",
+        "繁殖季的雄性會長時間不進食，靠脂肪維持爭鬥與展示。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "南象海豹（Mirounga leonina）是体型最大的鳍足类，分布于亚南极和南极岛屿周围海域，属海豹科象海豹属。雄性体重可达数吨，与雌性差异极大，是海洋哺乳动物中性别二态最显著的物种之一。",
+      "appearance": "体长2.5–5.8米，体重400–3700千克，雄性远大于雌性，最大个体可达数吨。成年雄性鼻囊发达，颈胸部皮肤厚而粗糙，常布满争斗留下的伤疤，雌性毛色较浅、体型纤细。毛色灰褐至深褐，换毛后偏银灰，腹部颜色较浅。",
+      "behavior": "南象海豹在南乔治亚等亚南极岛屿的沙滩上结成大繁殖群，雄性通过争斗建立等级，优势个体可占据大群雌性。雌性产仔后哺乳约三周，期间雄性禁食并持续守卫。繁殖季结束后，个体向北扩散到南大洋摄食，冬季在海上度过。",
+      "foraging": "食谱以头足类和鱼类为主，猎物多分布在中深层水域。它们通常下潜300–800米，记录到约2000米的深度，雄性的潜水深度往往大于雌性。长时间潜水依靠储存的氧气和降低心率等生理机制维持。",
+      "conservation": "IUCN列为无危（LC），全球种群估计在数十万头，主要威胁包括渔业误捕、气候变化和繁殖地人类干扰。历史上对油脂的猎捕曾使部分种群大幅下降，如今多数种群已恢复或趋于稳定。",
+      "facts": [
+        "南象海豹雄性体重可达3700千克以上，是现存最大的鳍足类，比雌性重数倍。",
+        "雄性之间的争斗多发生在繁殖群中央，身上的伤疤是判断个体等级的重要线索。",
+        "它能在深潜时把心率降到很低，并优先向大脑和心脏供氧。"
+      ]
+    },
+    "en": {
+      "overview": "The southern elephant seal (Mirounga leonina) is the largest of all pinnipeds and the largest living member of the order Carnivora, breeding on subantarctic and Antarctic islands. It is one of two elephant seals and has a circumpolar distribution around the Southern Ocean. Males are vastly larger than females, and the species is known for its immense harem-holding bulls and for its long, deep foraging migrations.",
+      "appearance": "Adult males can reach about 5.8 m and 3,700 kg, while females are much smaller, at roughly 2.5–3.0 m and 400–900 kg. Both sexes are grey-brown, and adult males develop a greatly enlarged, trunk-like proboscis and a thick, scarred chest shield. Females are more slender and lack the proboscis.",
+      "behavior": "Southern elephant seals haul out in spring and summer to breed and moult, with dominant males defending harems on beaches and females giving birth to a single pup. Nursing lasts about three to four weeks, during which the mother fasts, and the pup then faces a further fast after weaning before it goes to sea. Outside the breeding season the seals range widely across the Southern Ocean, and they can live about 20 years.",
+      "foraging": "They feed mainly on squid and fish, travelling thousands of kilometres and diving repeatedly in search of prey. Most dives are 300–800 m, though they can reach about 2,000 m and remain submerged for well over an hour. They are among the deepest-diving of all seals.",
+      "conservation": "The southern elephant seal is assessed as Least Concern (LC), with a total population of several hundred thousand animals. Some populations have declined for reasons that are not fully understood, and the species is monitored closely, with potential threats including climate change and changes in prey availability.",
+      "facts": [
+        "It is the largest carnivore alive today, with the biggest bulls reaching about 3,700 kg.",
+        "Bulls can go without food for around three months while holding harems on the breeding beaches.",
+        "Some individuals have been recorded remaining submerged for close to two hours."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、亜南極と南極周辺の島々で繁殖します。現生の鰭脚類では最大の種で、雄の体長は5 mを超えることがあります。",
+      "appearance": "体長2.5〜5.8 m、体重400〜3,700 kgほどで、雄は雌よりはるかに大きく、鼻が膨らんで垂れ下がります。成獣は灰色から褐色で、繁殖期には皮膚が剥けてまだらに見えます。",
+      "behavior": "南極周辺の島々に集まり、雄どうしの争いによって繁殖順位が決まります。雌は1頭の仔を産み、授乳期間は約3〜4週間です。繁殖期以外は外洋を広く回遊します。",
+      "foraging": "イカや魚を食べ、深く長い潜水を行います。潜水はふだん300〜800 mで、2,000 m近くまで達する記録があります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。過去の狩猟による減少から回復し、現在は主に漁業との競合や海洋環境の変化が懸念されています。",
+      "facts": [
+        "現生の鰭脚類では最大の種です。",
+        "2,000 m近い深さまで潜る記録があります。",
+        "繁殖期の雄は数か月にわたってほとんど餌を取らずに過ごします。"
+      ]
+    }
+  },
+  "leopard-seal": {
+    "zh-Hant": {
+      "overview": "豹海豹（Hydrurga leptonyx）屬於海豹科豹海豹屬，分布於南極與亞南極海域，是南極頂級掠食者之一。牠們以爬蟲般的頭部與豹紋斑點聞名。族群數量估計困難，但一般認為相對穩定。",
+      "appearance": "成體通常長 2.4–3.6 公尺、重 300–500 公斤，雌性略大於雄性。身體修長，頭部扁平、吻部寬，臼齒呈三尖狀。背部深灰，腹部淺色，全身散布豹紋般的斑點。",
+      "behavior": "牠們多半獨居，活動範圍大，較少形成群體。雌性在浮冰上生產，哺乳期約一個月。牠們會在水下發出多種叫聲，包括類似鳥鳴與機械聲的複雜聲音。",
+      "foraging": "食性非常廣泛，包括磷蝦、魚類、企鵝與其他海豹的幼崽。多在 100 公尺以內覓食，記錄到可達約 300 公尺。牠們會在水面附近埋伏，突襲上岸或下水的獵物。",
+      "conservation": "目前列為無危（LC），主要威脅包括氣候變遷、漁業競爭與棲地改變。牠們的族群趨勢仍缺乏長期監測。",
+      "facts": [
+        "牠們的臼齒呈三尖狀，兼具撕裂與過濾磷蝦的功能。",
+        "牠們會在水面附近埋伏，突襲下水或上岸的企鵝。",
+        "雌性體型略大於雄性，這在南極海豹中並不少見。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "豹海豹（Hydrurga leptonyx）是南极和亚南极浮冰区的海豹，属海豹科豹海豹属，因身上的斑点而得名。它是鳍足类中少见的能捕食企鹅和同类的大型捕食者，也是南极海域的顶级捕食者之一。",
+      "appearance": "体长2.4–3.6米，体重300–500千克，雌性通常大于雄性。身体修长，头部相对较大，下颌强壮，毛色背部深灰、腹部浅灰，颈部和体侧有深色斑点。臼齿具三尖结构，既能撕裂肉块，也能过滤磷虾。",
+      "behavior": "豹海豹多独居，活动于浮冰边缘，繁殖期分散在冰上，雌性在冰面产仔，哺乳期约四周。它们会发出复杂的歌声，雌雄个体之间可形成短时的发声互动，声音在水下传播很远。全年大部分时间独来独往，个体间的社交接触有限。",
+      "foraging": "食谱包括磷虾、鱼类、企鹅和其他海豹，幼年个体取食磷虾的比例较高。它们多在100米以浅的水层捕食，可下潜至约300米，捕食企鹅时会在冰缘伏击。捕猎方式包括追逐、咬住猎物并猛烈甩动。",
+      "conservation": "IUCN列为无危（LC），全球数量估计在数十万头，主要不确定性来自海冰变化和渔业对磷虾等猎物的影响。由于分布偏远，其种群趋势的长期监测仍较有限。",
+      "facts": [
+        "豹海豹的臼齿有三个尖，既能切割肉块，也能像筛子一样滤食磷虾。",
+        "它是少数会把企鹅和同类列入食谱的海豹，捕猎时会在浮冰边缘伏击。",
+        "雌性豹海豹会发出结构复杂的歌声，雄性有时以叫声回应。"
+      ]
+    },
+    "en": {
+      "overview": "The leopard seal (Hydrurga leptonyx) is a large, predatory seal of the Antarctic and subantarctic, named for its spotted coat. It is the only species in the genus Hydrurga and is unusual among seals for its broad diet, which ranges from tiny krill to penguins and other seals. It is a solitary animal that is most often seen around the pack ice and on subantarctic islands.",
+      "appearance": "Adults are 2.4–3.6 m long and weigh 300–500 kg, with females larger than males. The body is long and streamlined, with a large head, a long muzzle and a somewhat reptilian appearance. The coat is silvery-grey to dark grey above and paler below, marked with dark spots, and the canine teeth are long and conspicuous.",
+      "behavior": "Leopard seals are solitary, and they are best known from the pack ice, where they haul out to rest and moult. Females give birth to a single pup on the ice in spring and nurse it for about a month. Males produce loud, far-carrying underwater songs during the breeding season, and the seals can live about 20–26 years.",
+      "foraging": "They take a wide range of prey, including krill, fish, penguins and other seals, and they are one of the few seals that regularly hunt warm-blooded prey. Specialised, interlocking teeth allow them to filter krill, while their powerful jaws serve for larger prey. Most dives are shallower than 100 m, though they can reach about 300 m and use ambush tactics around ice floes.",
+      "conservation": "The leopard seal is assessed as Least Concern (LC), with a wide circumpolar distribution and an estimated population of several hundred thousand animals. It has no major direct threats, though climate change and changes in krill and penguin populations could affect it.",
+      "facts": [
+        "Females are larger than males, the reverse of the usual pattern in most seals.",
+        "Its three-cusped cheek teeth interlock to strain krill from the water, even though the seal is famous for hunting penguins.",
+        "Leopard seals produce loud, far-carrying underwater songs during the breeding season."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、南極と亜南極の海氷域に分布します。爬虫類を思わせる頭部と斑点模様、そしてペンギンや他のアザラシも捕食する幅広い食性で知られます。",
+      "appearance": "体長2.4〜3.6 m、体重300〜500 kgほどで、雌は雄よりやや大きいとされます。体は細長く、頭部は爬虫類のように見え、淡灰色の体に暗色の斑点が散ります。",
+      "behavior": "ふだんは単独で行動し、海氷の縁や島で休みます。繁殖期には雌雄が一時的な番いをつくると考えられ、海氷上で出産します。水中では歌のような鳴き声を発することが知られています。",
+      "foraging": "オキアミ、魚、ペンギン、他のアザラシの仔などを食べる、幅広い捕食者です。潜水はふだん100 m以浅ですが、300 m前後に達することもあります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。海氷の変化や漁業との競合が長期的な懸念です。",
+      "facts": [
+        "名前の「ヒョウ」は斑点模様に由来します。",
+        "歯の形を活かしてオキアミを濾し取るように食べることがあります。",
+        "水中で歌のような声を出すことが知られています。"
+      ]
+    }
+  },
+  "weddell-seal": {
+    "zh-Hant": {
+      "overview": "威德爾海豹（Leptonychotes weddellii）屬於海豹科威德爾海豹屬，分布於南極沿岸的固定冰區。牠們是分布最南的繁殖哺乳動物，全年多半留在南極，不進行長距離遷移。牠們以能維持冰面呼吸孔與複雜的水下鳴唱聞名。",
+      "appearance": "成體通常長 2.5–3.5 公尺、重 400–600 公斤，雌性略大於雄性。身體肥胖，頭部相對小，體色為深灰帶有淺色斑塊。腹部較淺，體表常有刮痕。",
+      "behavior": "牠們在繁殖季形成鬆散的群體，雄性會在水下以鳴唱爭取雌性。雌性在固定冰上生產與哺乳約六到七週。牠們會用牙齒刮削冰層，維持呼吸孔敞開。",
+      "foraging": "以魚類與頭足類為食，多在固定冰邊緣覓食。一般下潛 100–400 公尺，記錄到可達約 600 公尺。牠們能長時間閉氣，並在冰下定位呼吸孔。",
+      "conservation": "目前列為無危（LC），族群估計約數十萬隻。主要威脅包括氣候變遷對固定冰的影響與漁業競爭。",
+      "facts": [
+        "牠們用牙齒刮削冰層，維持呼吸孔敞開，這是南極海豹中相當特別的行為。",
+        "牠們是分布最南的繁殖哺乳動物，全年多半留在南極。",
+        "雄性的水下鳴唱複雜而多變，被形容如科幻電影的音效。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "威德尔海豹（Leptonychotes weddellii）是南极大陆沿岸和固定冰区的海豹，属海豹科威德尔海豹属。它是分布最靠南的哺乳动物之一，能在南极冬季的冰下越冬，依靠自己磨出的呼吸孔换气。",
+      "appearance": "体长2.5–3.5米，体重400–600千克，雌性略大于雄性。身体粗壮，头部较小，毛色灰褐至深灰，背部和体侧散布浅色斑块，腹部银灰。吻部较短，眼睛相对较大，适合在冰下弱光环境活动。",
+      "behavior": "威德尔海豹多独居或结成松散小群，在固定冰上休息、换毛和产仔，雌性在冰面产仔，哺乳期约六到七周。它们用门齿和犬齿反复磨刮冰面，保持呼吸孔开放，并常回到同一孔洞。水下叫声包括哨声、颤音和类似机械的脉冲，是南极冰下声景的重要组成。",
+      "foraging": "食谱以鱼类和头足类为主，包括南极鳕鱼等底栖鱼类，偶尔取食磷虾。它们通常下潜100–400米，可至约600米，潜水时间可超过一小时，是鳍足类中潜水能力最强者之一。捕食多在冰下进行，依靠视觉和听觉定位猎物。",
+      "conservation": "IUCN列为无危（LC），全球数量估计在数十万头，主要威胁是气候变化导致的固定冰减少和渔业影响。南极条约体系下的保护措施限制了商业捕捞对幼鱼和磷虾资源的压力。",
+      "facts": [
+        "威德尔海豹用牙齿磨冰维持呼吸孔，这种磨损会缩短牙齿寿命，进而影响个体寿命。",
+        "记录到的潜水时间可超过一小时，深度可达约600米。",
+        "它是最早在南极冰下被记录到发声的鳍足类之一，叫声种类繁多。"
+      ]
+    },
+    "en": {
+      "overview": "The Weddell seal (Leptonychotes weddellii) is a large, ice-loving seal of the Antarctic coast, named after the British sealing captain James Weddell. It lives farther south than any other mammal that breeds on land or ice, and it is one of the best-studied Antarctic seals, thanks to long-term research at McMurdo Sound. It is the only species in the genus Leptonychotes.",
+      "appearance": "Adults are 2.5–3.5 m long and weigh 400–600 kg, with females larger than males. The body is plump and the head is relatively small, with large eyes and a short muzzle. The coat is dark grey to brownish above, lighter and mottled below, and many adults carry scars from fights and from the ice.",
+      "behavior": "Weddell seals are non-migratory and remain near the fast ice year-round, maintaining breathing holes by sawing at the ice with their teeth. Females give birth to a single pup on the ice in spring and nurse it for about six weeks. They are highly vocal underwater, producing trills, chirps and whistles, and they can live about 20–30 years.",
+      "foraging": "They feed on fish and squid, hunting beneath the ice and in the open water beyond it. Most dives are 100–400 m, though they can reach about 600 m and have been recorded staying submerged for over an hour. Their large eyes and sensitive whiskers help them find prey in the dim light under the ice.",
+      "conservation": "The Weddell seal is assessed as Least Concern (LC), with a large circumpolar population estimated in the hundreds of thousands. It faces few direct threats, though climate change and the expansion of commercial krill fishing could affect its habitat and prey.",
+      "facts": [
+        "It breeds farther south than any other mammal.",
+        "Weddell seals keep their breathing holes open by rasping the ice with their teeth, a behaviour that wears the teeth down over a lifetime.",
+        "A Weddell seal has been recorded diving to around 600 m and staying submerged for over an hour."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、南極大陸の沿岸と定着氷に分布します。氷に穴を開けて呼吸を確保する行動と、南極で最も南まで分布する哺乳類として知られます。",
+      "appearance": "体長2.5〜3.5 m、体重400〜600 kgほどで、雌は雄よりやや大きいとされます。体は太く、灰色から褐色の体に暗色の斑や傷跡が多く見られます。",
+      "behavior": "定着氷の割れ目や呼吸穴の近くに集まり、冬から春にかけて出産と育仔を行います。繁殖期以外も氷の下で過ごすことが多く、単独か小さな群れで行動します。水中では複雑な鳴き声を発します。",
+      "foraging": "魚類やイカを食べ、氷の下の比較的深い水域まで潜ります。潜水はふだん100〜400 mで、600 m前後に達することもあり、数十分に及ぶ潜水を行うことがあります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。現時点で大きな脅威は少ないものの、海氷の変化や観光・調査活動の影響が注視されています。",
+      "facts": [
+        "歯で氷を削り、呼吸穴を開けて維持します。",
+        "南極大陸で最も南まで分布する哺乳類とされます。",
+        "数十分に及ぶ潜水を行うことがあります。"
+      ]
+    }
+  },
+  "crabeater-seal": {
+    "zh-Hant": {
+      "overview": "食蟹海豹（Lobodon carcinophaga）屬於海豹科食蟹海豹屬，分布於南極浮冰區，是南極數量最多的海豹。牠們的名字來自早期觀察，實際上幾乎完全以磷蝦為食。牠們可能是全球數量最多的野生哺乳動物之一。",
+      "appearance": "成體通常長 2.2–2.6 公尺、重 200–300 公斤，雌性略大於雄性。體色銀白至淺褐，身上有深色斑點，臉部與四肢顏色較深。牠們的臼齒具有複雜的裂片，形成篩狀結構。",
+      "behavior": "牠們多半成小群或分散於浮冰上，較少形成密集群體。雌性在浮冰上生產，哺乳期約兩到三週，是鰭足類中較短者。牠們會隨浮冰的消長移動，分布範圍廣大。",
+      "foraging": "幾乎完全以磷蝦為食，利用特化的牙齒過濾海水中的磷蝦。多在 100 公尺以內覓食，記錄到可達約 400 公尺。牠們常在浮冰邊緣與磷蝦密集處活動。",
+      "conservation": "目前列為無危（LC），族群數量龐大。主要威脅包括南極磷蝦漁業的競爭與氣候變遷對海冰的影響。",
+      "facts": [
+        "牠們幾乎不吃蟹，名稱來自早期觀察者的誤解。",
+        "臼齒的裂片形成篩狀結構，能過濾海水中的磷蝦。",
+        "牠們可能是全球數量最多的野生哺乳動物之一。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "食蟹海豹（Lobodon carcinophaga）是南极浮冰区数量最多的海豹，属海豹科食蟹海豹属。它的名字来自早期观察者的误解，实际上它的食物几乎全部是南极磷虾。",
+      "appearance": "体长2.2–2.6米，体重200–300千克，雌性略大于雄性。毛色从银白到深褐不等，夏季换毛后偏白，体侧常有豹海豹留下的锯齿状伤疤。上下颌的臼齿具有复杂的分叶结构，闭口时形成细密的筛网。",
+      "behavior": "食蟹海豹常在浮冰上结成大小不等的群体，繁殖期雌性在冰上产仔，哺乳期约四周。它们随浮冰的季节变化移动，冬季向北扩散，夏季回到较高的纬度。群体中个体间较少直接互动，但会共享浮冰和觅食水域。",
+      "foraging": "食谱几乎完全由南极磷虾组成，取食时张口吸入海水，再用特化的牙齿把磷虾滤出。它们多在100米以浅的水层觅食，可下潜至约400米，常跟随磷虾的昼夜垂直迁移在夜间到表层捕食。这种滤食方式使它们能够高效利用南极海域最丰富的食物资源。",
+      "conservation": "IUCN列为无危（LC），全球数量估计在数百万头以上，可能是数量最多的海豹。主要关注点是南极磷虾渔业竞争和海冰变化对其食物资源的影响。",
+      "facts": [
+        "食蟹海豹并不吃蟹，它的食物几乎全是南极磷虾，名字源于早期观察者的误解。",
+        "它的臼齿相互咬合形成筛网，可以把磷虾从海水中滤出。",
+        "它是世界上数量最多的海豹，估计有数百万至千万头。"
+      ]
+    },
+    "en": {
+      "overview": "The crabeater seal (Lobodon carcinophaga) is the most abundant seal in the world, inhabiting the pack ice around Antarctica. Despite its name, it feeds almost entirely on Antarctic krill, and its specialised teeth are among the most unusual of any seal. It is the only species in the genus Lobodon.",
+      "appearance": "Adults are 2.2–2.6 m long and weigh 200–300 kg, with a slender body and a long, narrow head. The coat is pale grey to almost white in summer, becoming browner in winter, and many animals bear long, parallel scars from leopard seal attacks. The teeth are elaborately cusped and interlock to form a sieve for straining krill.",
+      "behavior": "Crabeater seals are usually solitary or found in small groups, though they can gather in large numbers where ice and krill are concentrated. Females give birth to a single pup on the ice in spring, and the pup is nursed for only a few weeks. They are nomadic and follow the retreating and advancing pack ice, and they can live 20–40 years.",
+      "foraging": "They feed almost entirely on Antarctic krill, which they strain from the water with their interlocking teeth. Most dives are shallower than 100 m, often at night when krill rise toward the surface, though dives to about 400 m have been recorded. They are a key link between krill and larger predators such as leopard seals and orcas.",
+      "conservation": "The crabeater seal is assessed as Least Concern (LC), with a population estimated in the millions and possibly the largest of any seal. Its future is tied to the health of the Antarctic krill fishery and to the stability of the pack ice, both of which are affected by climate change and fishing pressure.",
+      "facts": [
+        "Despite its name, it does not eat crabs; krill makes up the overwhelming majority of its diet.",
+        "Its multi-cusped teeth interlock like a sieve, allowing it to filter krill from the water.",
+        "It may be the most numerous wild carnivore on Earth, with estimates of several million to over ten million animals."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、南極の海氷域に広く分布します。名前とは裏腹にカニは食べず、オキアミを主食とする特殊な歯を持つアザラシです。",
+      "appearance": "体長2.2〜2.6 m、体重200〜300 kgほどで、淡い灰褐色の体を持ちます。成獣には体側や首に傷跡が多く、これは捕食者や同種との関わりを物語ります。",
+      "behavior": "海氷の上で単独か小さな群れで休み、氷の割れ目や縁を移動します。出産は春の海氷上で行われ、仔は白い綿毛で生まれます。南極の海氷域を季節的に回遊します。",
+      "foraging": "主食は南極オキアミで、ほかの餌はほとんど利用しません。歯の間に水を濾し取るようにしてオキアミを捕らえ、潜水はふだん100 m以浅ですが、400 m前後に達することもあります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。個体数は非常に多く、海氷の減少と漁業との競合が長期的な懸念です。",
+      "facts": [
+        "名前の「カニクイ」に反して、カニはほとんど食べません。",
+        "最も個体数の多いアザラシとされ、数百万頭規模と推定されています。",
+        "歯の形がオキアミを濾し取るのに適しています。"
+      ]
+    }
+  },
+  "ross-seal": {
+    "zh-Hant": {
+      "overview": "羅斯海豹（Ommatophoca rossii）屬於海豹科羅斯海豹屬，分布於南極浮冰區，是四種南極海豹中最罕見、研究最少的一種。牠們以巨大的眼睛與極短的吻部聞名。由於棲息於偏遠的浮冰區，族群數量至今難以估算。",
+      "appearance": "成體通常長 1.7–2.1 公尺、重 130–200 公斤，雌性略大於雄性。身體粗壯，頭部小，眼睛極大，吻部非常短。背部深褐至近黑，腹部淺色，頸部常有條紋。",
+      "behavior": "牠們多半獨居，分散於浮冰上，較少被人目擊。雌性在浮冰上生產與哺乳，但繁殖細節研究有限。牠們會發出響亮且多變的水下叫聲，被形容為如同電子合成的音調。",
+      "foraging": "以頭足類與魚類為食，多在深水覓食。一般下潛 100–300 公尺，記錄到可達約 800 公尺。牠們的大眼睛可能有助於在昏暗的深水或極夜環境中捕獵。",
+      "conservation": "目前列為無危（LC），但族群規模與趨勢仍不清楚。主要潛在威脅包括氣候變遷與漁業競爭。",
+      "facts": [
+        "牠們是四種南極海豹中最罕見、研究最少的一種。",
+        "巨大的眼睛可能有助於在昏暗的深水或極夜中捕獵。",
+        "牠們的叫聲響亮而多變，常被形容為類似電子合成的音調。"
+      ]
+    },
+    "zh-Hans": {
+      "overview": "罗斯海豹（Ommatophoca rossii）是南极浮冰区最罕见、研究最少的海豹，属海豹科罗斯海豹属。它栖息在难以到达的南极浮冰带，多数知识来自少数目击和卫星追踪记录。",
+      "appearance": "体长1.7–2.1米，体重130–200千克，雌性略大于雄性。身体短粗，颈部很粗，头部相对较小，眼睛大而突出，毛色背部深褐、腹部银灰。它的颈部粗壮，头部可向后缩起，叫声响亮，在小型海豹中较为特殊。",
+      "behavior": "罗斯海豹多独居，栖息于南极浮冰密集的海域，繁殖期在冰上活动，雌性在冰面产仔。它们会发出类似警笛的响亮叫声，可能用于个体间远距离联系。由于观测机会少，其繁殖周期和社会行为的细节仍不清楚。",
+      "foraging": "食谱以头足类和鱼类为主，猎物多分布在较深水域。它们通常下潜100–300米，可至约800米，在小型海豹中属于潜水较深的一种。捕食多在冰下进行，具体策略尚缺乏直接观察。",
+      "conservation": "IUCN列为无危（LC），但种群规模和趋势数据很少，主要潜在威胁是海冰变化和渔业对猎物的影响。由于分布偏远，保护状况评估存在较大不确定性。",
+      "facts": [
+        "罗斯海豹是南极海豹中目击记录最少的一种，许多个体终年生活在难以进入的浮冰区。",
+        "它的眼睛相对头部比例很大，适合在深水弱光环境中捕食。",
+        "它会发出类似警笛的叫声，是南极冰下声景中辨识度很高的声音。"
+      ]
+    },
+    "en": {
+      "overview": "The Ross seal (Ommatophoca rossii) is the smallest, least abundant and least studied of the four seals that breed on the Antarctic pack ice. It is the only species in the genus Ommatophoca and is named after the British explorer James Clark Ross. It is rarely seen, and much of what is known comes from a relatively small number of dedicated surveys.",
+      "appearance": "Adults are 1.7–2.1 m long and weigh 130–200 kg, with a short, thick neck and a disproportionately large head. The coat is dark brown to greyish above and paler below, often with a dark stripe running down the throat and chest. The eyes are remarkably large, and the muzzle is very short, giving the face a distinctive, blunt profile.",
+      "behavior": "Ross seals are solitary and spend much of their time on the pack ice, where they are thought to moult and pup. Females give birth to a single pup on the ice, probably in November or December, and little is known about how long the pup is nursed. Males produce loud, siren-like songs that can carry long distances, and the seals can live about 20 years.",
+      "foraging": "They feed mainly on squid, along with fish and other invertebrates, hunting in the deep water beneath the pack ice. Most dives are 100–300 m, though they can reach about 800 m. Their large eyes are thought to help them find prey in dim light, and they may forage at night.",
+      "conservation": "The Ross seal is assessed as Least Concern (LC), though its remote habitat and low numbers make it difficult to monitor. Climate change and the loss of pack ice are the main potential threats, and its dependence on squid may make it sensitive to changes in the Southern Ocean food web.",
+      "facts": [
+        "It is the least studied and least numerous of the Antarctic pack-ice seals.",
+        "Its large eyes and short muzzle give it a distinctive face that is unlike that of any other seal.",
+        "Males produce loud, siren-like underwater songs during the breeding season."
+      ]
+    },
+    "ja": {
+      "overview": "アザラシ科の一種で、南極の海氷域に分布します。他の南極のアザラシに比べて観察例が少なく、生態に不明な点の多い種です。",
+      "appearance": "体長1.7〜2.1 m、体重130〜200 kgほどで、南極のアザラシとしては小型です。首が太く吻が短い一方で目が大きく見えるのが特徴で、体は暗褐色です。",
+      "behavior": "ふだんは単独で海氷上に伏せて過ごし、外敵が近づくと口を大きく開けて音を出すことがあります。繁殖や出産の詳細はまだよくわかっておらず、海氷上で仔が見られることから氷上で繁殖すると考えられています。水中では特徴的な鳴き声を発します。",
+      "foraging": "イカや魚を食べ、海氷の下の深い水域まで潜ります。潜水はふだん100〜300 mで、800 m前後に達する記録もあります。",
+      "conservation": "IUCNでは低懸念（LC）とされています。海氷の変化が長期的な懸念ですが、個体数や生態の調査は十分ではありません。",
+      "facts": [
+        "南極のアザラシの中では最も観察例が少ない種の一つです。",
+        "800 m前後まで潜る記録があります。",
+        "水中で特徴的な鳴き声を発することが知られています。"
+      ]
+    }
+  }
+};
+
+  function libraryArticle(sp) {
+    const entry = LIBRARY[sp.id];
+    const stored = entry && (entry[state.lang] || entry['zh-Hant']);
+    if (stored) return stored;
+    const info = spInfo(sp);
+    return {
+      overview: [info.blurb, info.region].filter(Boolean).join(' '),
+      appearance: `${spName(sp)}（${sp.scientific}）成年體長 ${sp.length}，體重 ${sp.weight}。`,
+      behavior: info.fact || '',
+      foraging: [info.diet ? `${t('detail.stat.diet')}：${info.diet}` : '', info.dive ? `${t('detail.stat.dive')}：${info.dive}` : ''].filter(Boolean).join(' '),
+      conservation: `IUCN：${sp.iucn} ${statusLabel(sp.iucn)}。`,
+      facts: [info.fact].filter(Boolean)
+    };
+  }
   const PATTERN_IDS = {
     plain: 0,
     'fine-spots': 1,
@@ -574,6 +1595,27 @@
       'expr.wink': '眨眼',
       'expr.grumpy': '不開心',
       'expr.blush': '害羞',
+      'library.entry': '海豹圖書館',
+      'library.entry.sub': '20 篇自然史文章',
+      'library.title': '海豹圖書館',
+      'library.sub': '20 種海豹科動物的詳細自然史',
+      'library.close': '關閉圖書館',
+      'library.search': '搜尋名稱或學名…',
+      'library.index': '館藏索引',
+      'library.read': '已讀',
+      'library.prev': '← 上一種',
+      'library.next': '下一種 →',
+      'library.pet': '在冰上遇見牠',
+      'library.empty': '找不到符合的海豹。',
+      'library.section.overview': '物種概覽',
+      'library.section.appearance': '外形與辨識',
+      'library.section.behavior': '行為與繁殖',
+      'library.section.foraging': '食性與覓食',
+      'library.section.conservation': '保育與威脅',
+      'library.section.facts': '冷知識',
+      'library.readingTime': '閱讀時間約 {n} 分鐘',
+      'library.source': '分類依 SMM 2025；保育狀態依 IUCN Red List。',
+      'library.articleCount': '20 篇文章',
       'dex.aria': '世界海豹圖鑑',
       'dex.title': '世界海豹圖鑑',
       'dex.sub': '海豹科 20 種 · 19 現生 + 1 已滅絕 · SMM 2025',
@@ -670,6 +1712,27 @@
       'expr.wink': '眨眼',
       'expr.grumpy': '不开心',
       'expr.blush': '害羞',
+      'library.entry': '海豹图书馆',
+      'library.entry.sub': '20 篇自然史文章',
+      'library.title': '海豹图书馆',
+      'library.sub': '20 种海豹科动物的详细自然史',
+      'library.close': '关闭图书馆',
+      'library.search': '搜索名称或学名…',
+      'library.index': '馆藏索引',
+      'library.read': '已读',
+      'library.prev': '← 上一种',
+      'library.next': '下一种 →',
+      'library.pet': '在冰上遇见它',
+      'library.empty': '找不到符合的海豹。',
+      'library.section.overview': '物种概览',
+      'library.section.appearance': '外形与辨识',
+      'library.section.behavior': '行为与繁殖',
+      'library.section.foraging': '食性与觅食',
+      'library.section.conservation': '保育与威胁',
+      'library.section.facts': '冷知识',
+      'library.readingTime': '阅读时间约 {n} 分钟',
+      'library.source': '分类依 SMM 2025；保育状态依 IUCN Red List。',
+      'library.articleCount': '20 篇文章',
       'dex.aria': '世界海豹图鉴',
       'dex.title': '世界海豹图鉴',
       'dex.sub': '海豹科 20 种 · 19 现存 + 1 已灭绝 · SMM 2025',
@@ -766,6 +1829,27 @@
       'expr.wink': 'Wink',
       'expr.grumpy': 'Grumpy',
       'expr.blush': 'Shy',
+      'library.entry': 'Seal Library',
+      'library.entry.sub': '20 natural-history articles',
+      'library.title': 'Seal Library',
+      'library.sub': 'Detailed natural histories of all 20 true seals',
+      'library.close': 'Close library',
+      'library.search': 'Search name or scientific name…',
+      'library.index': 'Index',
+      'library.read': 'Read',
+      'library.prev': '← Previous',
+      'library.next': 'Next →',
+      'library.pet': 'Meet it on the ice',
+      'library.empty': 'No seals match that search.',
+      'library.section.overview': 'Overview',
+      'library.section.appearance': 'Appearance & identification',
+      'library.section.behavior': 'Behavior & breeding',
+      'library.section.foraging': 'Foraging & diving',
+      'library.section.conservation': 'Conservation',
+      'library.section.facts': 'Did you know',
+      'library.readingTime': 'About {n} min read',
+      'library.source': 'Taxonomy: SMM 2025; status: IUCN Red List.',
+      'library.articleCount': '20 articles',
       'dex.aria': 'World seal encyclopedia',
       'dex.title': 'World Seal Dex',
       'dex.sub': '20 true seals · 19 extant + 1 extinct · SMM 2025',
@@ -862,6 +1946,27 @@
       'expr.wink': 'ウインク',
       'expr.grumpy': 'ぷんぷん',
       'expr.blush': 'てれ',
+      'library.entry': 'アザラシ図書館',
+      'library.entry.sub': '自然史 20 編',
+      'library.title': 'アザラシ図書館',
+      'library.sub': 'アザラシ科 20 種の詳しい自然史',
+      'library.close': '図書館を閉じる',
+      'library.search': '名前や学名で検索…',
+      'library.index': '収蔵索引',
+      'library.read': '既読',
+      'library.prev': '← 前の種',
+      'library.next': '次の種 →',
+      'library.pet': '氷の上で会う',
+      'library.empty': '該当するアザラシが見つかりません。',
+      'library.section.overview': '概要',
+      'library.section.appearance': '外見と見分け方',
+      'library.section.behavior': '行動と繁殖',
+      'library.section.foraging': '食性と採食',
+      'library.section.conservation': '保全と脅威',
+      'library.section.facts': '豆知識',
+      'library.readingTime': '読了目安 約 {n} 分',
+      'library.source': '分類: SMM 2025、保全状況: IUCN Red List。',
+      'library.articleCount': '全 20 編',
       'dex.aria': '世界アザラシ図鑑',
       'dex.title': '世界アザラシ図鑑',
       'dex.sub': 'アザラシ科 20 種 · 現生 19 + 絶滅 1 · SMM 2025',
@@ -981,7 +2086,9 @@
   }
 
   function lines(key) {
-    return (LINES[state.lang] && LINES[state.lang][key]) || LINES['zh-Hant'][key] || [];
+    const value = (LINES[state.lang] && LINES[state.lang][key]) || LINES['zh-Hant'][key];
+    if (Array.isArray(value)) return value;
+    return value ? [value] : [];
   }
 
   function spName(sp) {
@@ -1011,6 +2118,9 @@
     $$('[data-i18n-aria]').forEach((el) => {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
     });
+    $$('[data-i18n-placeholder]').forEach((el) => {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
   }
 
   /* ---------------------------------------------------------
@@ -1024,6 +2134,8 @@
     expression: 'happy',
     lang: detectLang(),
     collected: ['harbor-seal'],
+    libraryRead: [],
+    libraryLast: null,
     stats: { mood: 82, full: 64, energy: 88 }
   };
 
@@ -1042,6 +2154,10 @@
         if (Array.isArray(parsed.collected)) {
           merged.collected = [...new Set(parsed.collected.filter((id) => SPECIES_BY_ID.has(id)))];
         }
+        if (Array.isArray(parsed.libraryRead)) {
+          merged.libraryRead = [...new Set(parsed.libraryRead.filter((id) => SPECIES_BY_ID.has(id)))];
+        }
+        if (SPECIES_BY_ID.has(parsed.libraryLast)) merged.libraryLast = parsed.libraryLast;
         if (parsed.stats && typeof parsed.stats === 'object') {
           ['mood', 'full', 'energy'].forEach((key) => {
             const n = Number(parsed.stats[key]);
@@ -1280,6 +2396,17 @@
     followState: $('#followState'),
     langSelect: $('#langSelect'),
     exprRow: $('#exprRow'),
+    libraryBtn: $('#libraryBtn'),
+    libraryDialog: $('#libraryDialog'),
+    libraryClose: $('#libraryClose'),
+    libSearch: $('#libSearch'),
+    libList: $('#libList'),
+    libListCount: $('#libListCount'),
+    libArticle: $('#libArticle'),
+    libReadCount: $('#libReadCount'),
+    libProgressBar: $('#libProgressBar'),
+    libPrev: $('#libPrev'),
+    libNext: $('#libNext'),
     toast: $('#toast')
   };
 
@@ -1337,6 +2464,8 @@
   const exprState = { smile: 0.0, blush: 0.08, eyesWide: 0.0, browRaise: 0.0, angry: 0.0, wink: 0.0, mouthOpen: 0.0, eyeFactor: 1.0 };
 
   let filter = 'all';
+  let libraryQuery = '';
+  let libraryCurrentId = null;
   let speechTimer = 0;
   let toastTimer = 0;
   let pointerTarget = { x: 0, y: 0 };
@@ -1506,7 +2635,182 @@
     } else {
       dom.stageHint.textContent = t('hint.desktop');
     }
+    if (dom.libraryDialog && dom.libraryDialog.open) {
+      renderLibraryArticle(libraryCurrentId || state.libraryLast || SPECIES[0].id);
+    }
     audio.play('select');
+  }
+
+  /* ---------------------------------------------------------
+     7b. Seal Library
+     --------------------------------------------------------- */
+  function getLibraryList() {
+    const q = libraryQuery.trim().toLowerCase();
+    if (!q) return SPECIES;
+    return SPECIES.filter((sp) => {
+      const names = sp.names ? Object.values(sp.names) : [];
+      return [sp.scientific, spEn(sp), ...names].some((value) => String(value || '').toLowerCase().includes(q));
+    });
+  }
+
+  function estimateReadTime(article) {
+    const text = [article.overview, article.appearance, article.behavior, article.foraging, article.conservation, ...(article.facts || [])]
+      .filter(Boolean).join(' ');
+    const cjk = state.lang === 'zh-Hant' || state.lang === 'zh-Hans' || state.lang === 'ja';
+    if (cjk) return Math.max(1, Math.ceil(text.replace(/\s/g, '').length / 350));
+    return Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 200));
+  }
+
+  function updateLibraryRead() {
+    if (!dom.libReadCount) return;
+    const read = state.libraryRead.length;
+    dom.libReadCount.textContent = String(read);
+    if (dom.libProgressBar) dom.libProgressBar.style.width = `${(read / SPECIES.length) * 100}%`;
+  }
+
+  function updateLibraryNav() {
+    if (!dom.libPrev || !dom.libNext) return;
+    const list = getLibraryList();
+    const idx = list.findIndex((sp) => sp.id === libraryCurrentId);
+    dom.libPrev.disabled = idx <= 0;
+    dom.libNext.disabled = idx < 0 || idx >= list.length - 1;
+  }
+
+  function renderLibraryList() {
+    if (!dom.libList) return;
+    const list = getLibraryList();
+    if (dom.libListCount) dom.libListCount.textContent = String(list.length);
+    if (!list.length) {
+      dom.libList.innerHTML = `<p class="library-empty">${t('library.empty')}</p>`;
+      updateLibraryNav();
+      return;
+    }
+    dom.libList.innerHTML = list.map((sp) => {
+      const active = sp.id === libraryCurrentId;
+      const read = state.libraryRead.includes(sp.id);
+      const st = statusInfo(sp.iucn);
+      return `<button class="library-item${active ? ' active' : ''}${read ? ' read' : ''}" type="button" data-lib="${sp.id}" aria-pressed="${active}">
+        <span class="library-item-seal">${miniSealMarkup(sp)}</span>
+        <span class="library-item-text">
+          <b>${spName(sp)}</b>
+          <small>${sp.scientific}</small>
+        </span>
+        <span class="library-item-state" style="--status:${st.color}" title="${sp.iucn} ${statusLabel(sp.iucn)}">${read ? '✓' : ''}</span>
+      </button>`;
+    }).join('');
+    updateLibraryNav();
+    window.requestAnimationFrame(() => {
+      const active = dom.libList.querySelector('.library-item.active');
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
+  }
+
+  function renderLibraryArticle(id) {
+    const sp = SPECIES_BY_ID.get(id);
+    if (!sp || !dom.libArticle) return;
+    libraryCurrentId = id;
+    state.libraryLast = id;
+    if (!state.libraryRead.includes(id)) {
+      state.libraryRead.push(id);
+      saveState();
+    }
+    const article = libraryArticle(sp);
+    const info = spInfo(sp);
+    const st = statusInfo(sp.iucn);
+    const idx = SPECIES.findIndex((s) => s.id === id) + 1;
+    const readTime = estimateReadTime(article);
+    const facts = (article.facts || []).filter(Boolean);
+    const section = (key, text) => text
+      ? `<section class="lib-section"><h4>${t('library.section.' + key)}</h4><p>${text}</p></section>`
+      : '';
+    const meta = [
+      [t('detail.stat.region'), info.region],
+      [t('detail.stat.length'), sp.length],
+      [t('detail.stat.weight'), sp.weight],
+      [t('detail.stat.diet'), info.diet],
+      [t('detail.stat.dive'), info.dive],
+      [t('detail.stat.life'), info.life]
+    ].map(([label, value]) => `<div class="lib-meta"><span>${label}</span><b>${value || '—'}</b></div>`).join('');
+
+    dom.libArticle.innerHTML = `
+      <div class="lib-article-inner">
+        <header class="lib-article-head">
+          <span class="lib-article-seal">${miniSealMarkup(sp)}</span>
+          <div class="lib-article-title">
+            <p class="eyebrow">SEAL LIBRARY · ${String(idx).padStart(2, '0')}</p>
+            <h3>${spName(sp)}</h3>
+            <p class="lib-latin">${sp.scientific}</p>
+            <p class="lib-en">${spEn(sp)}</p>
+            <div class="lib-tags">
+              <span class="iucn-pill" style="--status:${st.color}" title="IUCN：${statusLabel(sp.iucn)}">${sp.iucn}</span>
+              <span class="lib-tag">${zoneLabel(sp.habitat)}</span>
+              ${sp.extinct ? `<span class="lib-tag lib-tag-extinct">${t('filter.extinct')}</span>` : ''}
+              <span class="lib-read-time">${t('library.readingTime').replace('{n}', readTime)}</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="lib-meta-grid">${meta}</div>
+
+        ${section('overview', article.overview)}
+        ${section('appearance', article.appearance)}
+        ${section('behavior', article.behavior)}
+        ${section('foraging', article.foraging)}
+        ${section('conservation', article.conservation)}
+        ${facts.length ? `<section class="lib-section lib-facts"><h4>${t('library.section.facts')}</h4><ul>${facts.map((f) => `<li>${f}</li>`).join('')}</ul></section>` : ''}
+
+        <div class="lib-article-actions">
+          <button class="detail-btn" type="button" data-lib-pet="${sp.id}">${t('library.pet')}</button>
+          <span class="lib-source">${t('library.source')}</span>
+        </div>
+      </div>`;
+
+    dom.libArticle.scrollTop = 0;
+    updateLibraryRead();
+    renderLibraryList();
+  }
+
+  function selectLibraryArticle(id) {
+    if (!SPECIES_BY_ID.has(id)) return;
+    audio.play('select');
+    renderLibraryArticle(id);
+  }
+
+  function libraryStep(direction) {
+    const list = getLibraryList();
+    const idx = list.findIndex((sp) => sp.id === libraryCurrentId);
+    if (idx < 0) return;
+    const next = list[idx + direction];
+    if (next) {
+      audio.play('select');
+      renderLibraryArticle(next.id);
+    }
+  }
+
+  function openLibrary(id) {
+    if (!dom.libraryDialog) return;
+    libraryQuery = '';
+    if (dom.libSearch) dom.libSearch.value = '';
+    const start = id || state.libraryLast || state.speciesId || SPECIES[0].id;
+    libraryCurrentId = SPECIES_BY_ID.has(start) ? start : SPECIES[0].id;
+    if (typeof dom.libraryDialog.showModal === 'function') {
+      if (!dom.libraryDialog.open) dom.libraryDialog.showModal();
+    } else {
+      dom.libraryDialog.setAttribute('open', '');
+    }
+    renderLibraryArticle(libraryCurrentId);
+    updateLibraryRead();
+    if (dom.libraryClose) dom.libraryClose.focus();
+    audio.play('select');
+  }
+
+  function closeLibrary() {
+    if (!dom.libraryDialog) return;
+    if (typeof dom.libraryDialog.close === 'function') {
+      if (dom.libraryDialog.open) dom.libraryDialog.close();
+    } else {
+      dom.libraryDialog.removeAttribute('open');
+    }
   }
 
   function updateNameplate() {
@@ -3020,6 +4324,44 @@
       });
     }
 
+    if (dom.libraryBtn) {
+      dom.libraryBtn.addEventListener('click', () => openLibrary());
+    }
+    if (dom.libraryClose) {
+      dom.libraryClose.addEventListener('click', closeLibrary);
+    }
+    if (dom.libraryDialog) {
+      dom.libraryDialog.addEventListener('click', (e) => {
+        if (e.target === dom.libraryDialog) closeLibrary();
+      });
+    }
+    if (dom.libSearch) {
+      dom.libSearch.addEventListener('input', () => {
+        libraryQuery = dom.libSearch.value;
+        renderLibraryList();
+      });
+    }
+    if (dom.libList) {
+      dom.libList.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-lib]');
+        if (item) selectLibraryArticle(item.getAttribute('data-lib'));
+      });
+    }
+    if (dom.libArticle) {
+      dom.libArticle.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-lib-pet]');
+        if (!btn) return;
+        selectSpecies(btn.getAttribute('data-lib-pet'));
+        closeLibrary();
+      });
+    }
+    if (dom.libPrev) {
+      dom.libPrev.addEventListener('click', () => libraryStep(-1));
+    }
+    if (dom.libNext) {
+      dom.libNext.addEventListener('click', () => libraryStep(1));
+    }
+
     dom.detailCard.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-detail-action]');
       if (!btn) return;
@@ -3042,6 +4384,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.target.matches('input, textarea, select, [contenteditable="true"]')) return;
       if (dom.aboutDialog.open && e.key !== 'Escape') return;
+      if (dom.libraryDialog && dom.libraryDialog.open && e.key !== 'Escape') return;
       if (e.key !== 'Escape' && e.target.closest('button, a, [role="button"]')) return;
       if (e.code === 'Space') {
         e.preventDefault();
@@ -3142,6 +4485,7 @@
       dom.stageHint.textContent = t('hint.desktop');
     }
     renderAll();
+    updateLibraryRead();
     setupUI();
     setupStageInteraction();
     initGL();
