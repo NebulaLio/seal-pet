@@ -62,11 +62,11 @@
     let active, key='', requested=false, light=[1,1,1];
 
     function schedule() {
-      if(glState.started || !active || requested) return;
+      if(glState.started || glState.compiling || !active || requested) return;
       requested=true;
       stage.ownerDocument.defaultView.requestAnimationFrame(()=>{
         requested=false;
-        if(glState.started)return;
+        if(glState.started || glState.compiling)return;
         const {id,site,night,weather}=active;
         const w=stage.clientWidth,h=stage.clientHeight;
         if(!w || !h) return;
@@ -136,7 +136,9 @@
       sky.style.setProperty('--sun',site.relief==='grotto'?'35%':'20%');
       if(sky.dataset.conditions!==weather) {
         sky.dataset.conditions=weather;
-        const count={rain:78,drift:68,snow:42}[weather]||0;
+        const compact=compactScreen();
+        const density=compact?{rain:32,drift:28,snow:20}:{rain:78,drift:68,snow:42};
+        const count=density[weather]||0;
         $('.weather-field').innerHTML=Array.from({length:count},(_,i)=>{
           const rain=weather==='rain', drift=weather==='drift';
           const seconds=rain?rand(.65,1.2):drift?rand(2,4):rand(6,13);

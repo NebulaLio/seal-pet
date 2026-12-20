@@ -3749,3 +3749,19 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     100%{opacity:0;transform:translate(32px,-38px) rotate(13deg) scale(1.4)}
   }
 }
+
+/* Keep text at native resolution without recomputing live backdrop blurs
+   over the animated canvas or the full-screen library on touch devices. */
+@media (pointer:coarse), (max-width:720px) {
+  .page-grain {display:none}
+  .page-aurora .aurora-blob {animation:none;filter:none}
+  .stage *, .dex, .topbar *, .vitals, .action-btn, .expression-row,
+  dialog::backdrop, #journal::backdrop {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none !important;
+  }
+  .stage .speech {background:#fffdf5f5}
+  .stage .badge {box-shadow:0 1px 5px #0c3b5514}
+  .stage, #sealCanvas {touch-action:pan-y pinch-zoom}
+  body:has(dialog[open]) .stage * {animation-play-state:paused !important}
+}

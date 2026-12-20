@@ -3757,6 +3757,22 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     100%{opacity:0;transform:translate(32px,-38px) rotate(13deg) scale(1.4)}
   }
 }
+
+/* Keep text at native resolution without recomputing live backdrop blurs
+   over the animated canvas or the full-screen library on touch devices. */
+@media (pointer:coarse), (max-width:720px) {
+  .page-grain {display:none}
+  .page-aurora .aurora-blob {animation:none;filter:none}
+  .stage *, .dex, .topbar *, .vitals, .action-btn, .expression-row,
+  dialog::backdrop, #journal::backdrop {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none !important;
+  }
+  .stage .speech {background:#fffdf5f5}
+  .stage .badge {box-shadow:0 1px 5px #0c3b5514}
+  .stage, #sealCanvas {touch-action:pan-y pinch-zoom}
+  body:has(dialog[open]) .stage * {animation-play-state:paused !important}
+}
 </style>
 </head>
 <body>
@@ -9089,7 +9105,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       gl_Position=project(P);
     }
   `;
-  const oceanFS=`
+  const oceanFS=wakeCount=>`
     precision highp float;
     ${cameraGL}
     ${climateGL}
@@ -9097,7 +9113,8 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     uniform sampler2D reflection;
     uniform vec3 animal,deepWater,lagoon,impact,surface;
     uniform float overSeal,dive;
-    uniform vec3 wake[14];
+    uniform vec3 wake[${wakeCount}];
+    uniform float hasWake;
     varying vec3 P;
     varying vec2 slope;
     varying float depth;
@@ -9137,7 +9154,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
         sl+=offset*strength*.46;
       }
       if(distance(u,animal.xz)<5.6){
-        for(int i=0;i<14;i++){
+        if(hasWake>.5)for(int i=0;i<${wakeCount};i++){
           vec3 a=wake[i];
           float age=clock-a.z;
           if(age>0. && age<3.1){
@@ -9205,28 +9222,33 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       gl_FragColor=vec4(c,opacity*(1.-smoothstep(.58,1.,r)));
     }
   `;
-  function seaMesh(ice,hole){
-    const out=[];
-    function point(i,j){
-      const stretch=t=>t*7+Math.pow(t,7)*63;
-      const x=stretch(i/86-1),z=stretch(j/86-1);
-      const s=(.86*x-.51*z)/.9997,t=(.51*x+.86*z)/.9997;
-      return [x,shelf(s,t,ice,hole),z];
-    }
-    let prev;
-    for(let j=0;j<=172;j++){
-      const row=[];
-      for(let i=0;i<=172;i++){
-        const p=point(i,j);
-        if(i&&j && Math.min(prev[i-1][1],prev[i][1],row[i-1][1],p[1])<.25)
-          out.push(...prev[i-1],...prev[i],...p,...p,...row[i-1],...prev[i-1]);
-        row.push(p);
+  function seaMesh(ice,hole,compact=false){
+    // The same waves run on a shared vertex grid. Uint16 indices keep this
+    // compatible with WebGL 1, including the largest 173 x 173 grid.
+    const half=compact?47:86,side=half*2+1;
+    const positions=new Float32Array(side*side*3);
+    const indices=new Uint16Array((side-1)*(side-1)*6);
+    const coord=Float32Array.from({length:side},(_,i)=>{
+      const t=i/half-1;
+      return t*7+Math.pow(t,7)*63;
+    });
+    let used=0;
+    for(let j=0;j<side;j++){
+      const z=coord[j];
+      for(let i=0;i<side;i++){
+        const x=coord[i],a=j*side+i,b=a-1,c=a-side,d=c-1;
+        const s=(.86*x-.51*z)/.9997,t=(.51*x+.86*z)/.9997;
+        positions[3*a]=x;
+        positions[3*a+1]=shelf(s,t,ice,hole);
+        positions[3*a+2]=z;
+        if(i&&j&&Math.min(positions[3*d+1],positions[3*c+1],positions[3*b+1],positions[3*a+1])<.25){
+          indices[used++]=d;indices[used++]=c;indices[used++]=a;
+          indices[used++]=a;indices[used++]=b;indices[used++]=d;
+        }
       }
-      prev=row;
     }
-    return new Float32Array(out);
+    return {positions,indices:indices.subarray(0,used)};
   }
-
 
   const VERTEX_SHADER = `
     attribute vec2 aPosition;
@@ -9480,6 +9502,11 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
 
       vec2 res = vec2(d, 0.0);
 
+      #ifdef MOBILE_SCENE
+        // The eyes, muzzle details and whiskers all start in front of z=.8.
+        // Behind the face their lower bound cannot improve this step.
+        if(hq.z+res.x<.80)return res;
+      #endif
       /* nose + optional elephant trunk + hood
          The muzzle's forward reach scales with uSnout, so the nose must
          ride on the front of it — otherwise long-snouted species bury it. */
@@ -9515,7 +9542,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       if (dEye < res.x) res = vec2(dEye, 1.0);
 
       /* whiskers */
-      float dWhisk = min(whiskerSet(hq, -1.0), whiskerSet(hq, 1.0));
+      float dWhisk = whiskerSet(vec3(abs(hq.x),hq.yz), 1.0);
       if (dWhisk < res.x) res = vec2(dWhisk, 3.0);
 
       return res;
@@ -9533,6 +9560,10 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     }
 
     float calcAO(vec3 p, vec3 n) {
+      #ifdef MOBILE_SCENE
+        float h=.078;
+        return clamp(1.-5.35*(h-map(p+n*h).x),0.,1.);
+      #else
       float occ = 0.0;
       float sca = 1.0;
       for (int i = 0; i < 4; i++) {
@@ -9542,6 +9573,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
         sca *= 0.70;
       }
       return clamp(1.0 - 2.35 * occ, 0.0, 1.0);
+      #endif
     }
 
     vec2 trace(vec3 ro, vec3 rd) {
@@ -9552,12 +9584,26 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       float disc = b * b - c;
       if (disc < 0.0) return vec2(-1.0, 0.0);
       float t = max(0.02, -b - sqrt(disc));
-      for (int i = 0; i < 96; i++) {
+      float endT=-b+sqrt(disc);
+      #ifdef MOBILE_SCENE
+        // Clip empty sky/sand in seal space. Include the full hop, head
+        // tilt, flipped tail and raised chest, including during belly pats.
+        if(abs(rd.y)>.0001){
+          vec2 y=(vec2(-.44,1.60+.25*uGesture.x)+uBounce-ro.y)/rd.y;
+          t=max(t,min(y.x,y.y));
+          endT=min(endT,max(y.x,y.y));
+          if(t>endT)return vec2(-1.,0.);
+        }
+        const int steps=64;
+      #else
+        const int steps=96;
+      #endif
+      for (int i = 0; i < steps; i++) {
         vec3 p = ro + rd * t;
         vec2 h = map(p);
         if (h.x < 0.0006 + t * 0.00035) return vec2(t, h.y);
         t += max(h.x * .92, 0.0015);
-        if (t > -b+1.83) break;
+        if (t > endT) break;
       }
       return vec2(-1.0, 0.0);
     }
@@ -9756,6 +9802,14 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
         if(mirror<.5 && wp.y<waves(wp.xz).x && swimming<.01)discard;
       #endif
       vec3 p=ro+rd*hit.x;
+      #ifdef MOBILE_SCENE
+        // Wave distortion blurs fine detail in the small reflection buffer.
+        if(mirror>.5){
+          vec3 tone=mix(uFur,uBelly,1.-smoothstep(.30,.54,p.y));
+          gl_FragColor=vec4(tone*uLight*(.53+.35*smoothstep(.10,.85,p.y)),min(hit.x/64.,1.));
+          return;
+        }
+      #endif
       vec3 n = calcNormal(p);
       vec3 col;
 
@@ -9801,12 +9855,13 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     dpr: 0,
     maxDpr: 0,
     rafOwner: window,
-    started: false,
+    started: false, compiling: null,
     raf: 0,
     lastTime: 0,
     frames: 0,
     fpsClock: 0,
-    lastQualityCheck: 0,
+    lastQualityCheck: 0, lastBusy: 0, scrollUntil: 0,
+    mobile: false, compact: false, limit: 0, nextFrame: 0,
     width: 0,
     height: 0,
     visible: true
@@ -9816,11 +9871,6 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      const log = gl.getShaderInfoLog(shader);
-      gl.deleteShader(shader);
-      throw new Error(`Shader compile failed: ${log}`);
-    }
     return shader;
   }
 
@@ -9900,7 +9950,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
 
   function renderMode() {
     const three = glState.started;
-    const coarse = window.innerWidth <= 720 || window.matchMedia('(pointer: coarse)').matches;
+    const coarse = compactScreen();
     dom.canvas.hidden = !three;
     dom.fallback.hidden = three;
     dom.stage.toggleAttribute('data-scene3d',three);
@@ -9920,7 +9970,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
 
   function startFrames() {
     stopFrames();
-    if (!glState.started) return;
+    if (!glState.started || (!pipWindow && (!glState.visible || document.hidden || document.querySelector('dialog[open]')))) return;
     glState.rafOwner = dom.stage.ownerDocument.defaultView;
     glState.raf = glState.rafOwner.requestAnimationFrame(renderFrame);
   }
@@ -9929,6 +9979,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     if (message) console.warn(message);
     stopFrames();
     glState.world = glState.gl = glState.program = null;
+    glState.compiling = null;
     glState.started = false;
     glState.width = glState.height = 0;
     renderMode();
@@ -9948,13 +9999,23 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     if(typeof IntersectionObserver==='function'){
       new IntersectionObserver(([entry])=>{
         glState.visible=entry.isIntersecting;
-        glState.lastTime=0;
+        if(!pipWindow)startFrames();
       }).observe(dom.stage);
     }
+    // Stop requesting frames altogether while the scene is covered. Observe
+    // the open attribute so native Escape/back actions resume the game too.
+    const modalChanges=new MutationObserver(()=>{if(!pipWindow)startFrames()});
+    for(const dialog of document.querySelectorAll('dialog')){
+      modalChanges.observe(dialog,{attributes:true,attributeFilter:['open']});
+    }
+    document.addEventListener('visibilitychange',()=>{if(!pipWindow)startFrames()});
+    window.addEventListener('scroll',()=>{
+      if(glState.compact)glState.scrollUntil=performance.now()+135;
+    },{passive:true});
     initGL();
   }
 
-  function initGL() {
+  async function initGL() {
     const canvas = dom.canvas;
     let gl = null;
     try {
@@ -9974,22 +10035,32 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       return;
     }
 
+    const session={};
+    glState.compiling=session;
     try {
-      const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
       // The water pass needs both per-pixel depth and a seal silhouette.
       // Use the tinted overlay path when either facility is unavailable.
       const depthOutput=gl.getContextAttributes().stencil && Boolean(gl.getExtension('EXT_frag_depth'));
       const header=depthOutput?'#extension GL_EXT_frag_depth : enable\n#define HAS_DEPTH 1\n':'';
-      const fs = compileShader(gl, gl.FRAGMENT_SHADER, header+FRAGMENT_SHADER);
-      const program = gl.createProgram();
-      gl.attachShader(program, vs);
-      gl.attachShader(program, fs);
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        throw new Error(`Program link failed: ${gl.getProgramInfoLog(program)}`);
+      glState.mobile=compactScreen();
+      const profile=glState.mobile?'#define MOBILE_SCENE 1\n':'';
+      const parallel=glState.mobile && gl.getExtension('KHR_parallel_shader_compile');
+      const programs=linkWorld(gl,header+profile+FRAGMENT_SHADER);
+      const pending=Object.values(programs);
+      if(parallel){
+        const deadline=performance.now()+8000;
+        while(performance.now()<deadline && pending.some(p=>!gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR))){
+          await new Promise(resolve=>window.requestAnimationFrame(resolve));
+          if(session!==glState.compiling || gl.isContextLost())return;
+        }
       }
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
+      for(const p of pending){
+        if(!gl.getProgramParameter(p,gl.LINK_STATUS)){
+          const logs=gl.getAttachedShaders(p).map(shader=>gl.getShaderInfoLog(shader));
+          throw Error([gl.getProgramInfoLog(p),...logs].filter(Boolean).join('\n')||'Shader link failed');
+        }
+      }
+      const program=programs.seal;
       gl.useProgram(program);
 
       const buffer = gl.createBuffer();
@@ -10005,7 +10076,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
 
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
-      glState.world=makeWorld(gl,program,buffer,depthOutput);
+      glState.world=makeWorld(gl,programs,buffer,depthOutput);
       gl.disable(gl.BLEND);
       gl.clearColor(0, 0, 0, 0);
 
@@ -10026,6 +10097,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       glState.gl = gl;
       glState.program = program;
       glState.uniforms = uniforms;
+      glState.compiling = null;
       glState.started = true;
       resizeGL();
       updateMotion(performance.now(), 0.016);
@@ -10040,26 +10112,66 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     }
   }
 
+  // Limit the drawing buffer, not the CSS size of the stage or its controls.
+  // In landscape a DPR cap alone is still too costly for a phone or tablet.
   function resizeGL() {
     const gl = glState.gl;
     if (!gl) return;
     const w = Math.max(1, dom.stage.clientWidth);
     const h = Math.max(1, dom.stage.clientHeight);
     const host = dom.stage.ownerDocument.defaultView;
-    const cap = Math.min(host.devicePixelRatio || 1, state.lowPower ? 1 : host.innerWidth <= 720 ? 1.4 : 1.55);
-    if (glState.maxDpr !== cap) {
-      glState.maxDpr = cap;
-      glState.dpr = cap;
+    const compact = glState.mobile || host.innerWidth<=720;
+    const maxPixels = state.lowPower ? 104000 : 218000;
+    const cap = Math.min(host.devicePixelRatio || 1, compact
+      ? Math.min(state.lowPower ? .80 : 1.12, Math.sqrt(maxPixels/(w*h)))
+      : state.lowPower ? 1 : 1.55);
+    if (glState.maxDpr !== cap || glState.compact!==compact || glState.eco!==state.lowPower) {
+      glState.compact=compact;
+      glState.eco=state.lowPower;
+      glState.maxDpr=cap;
+      glState.dpr=compact ? Math.min(1,cap) : cap;
+      glState.frames=glState.fpsClock=glState.lastQualityCheck=0;
+      glState.lastBusy=performance.now();
     }
-    const nextDpr = Math.min(cap, glState.dpr);
-    const pixelW = Math.max(1, Math.round(w * nextDpr));
-    const pixelH = Math.max(1, Math.round(h * nextDpr));
+    const pixelW = Math.max(1, Math.round(w * glState.dpr));
+    const pixelH = Math.max(1, Math.round(h * glState.dpr));
     if (glState.width === pixelW && glState.height === pixelH) return;
     glState.width = pixelW;
     glState.height = pixelH;
     dom.canvas.width = pixelW;
     dom.canvas.height = pixelH;
     gl.viewport(0, 0, pixelW, pixelH);
+  }
+
+  function adaptResolution(now,elapsed,fpsLimit) {
+    const s=glState;
+    if (elapsed<=0 || elapsed>.4 || fpsLimit<60 || dom.loading.isConnected) {
+      s.frames=s.fpsClock=0;
+      return;
+    }
+    s.frames++;
+    s.fpsClock+=elapsed;
+    const mobile=s.compact;
+    if(s.fpsClock<(mobile?1.15:3))return;
+    const fps=s.frames/s.fpsClock;
+    s.frames=s.fpsClock=0;
+    const max=s.maxDpr;
+    // Lower quickly on a slow GPU. Require sustained spare time before
+    // stepping back up so resizing buffers doesn't become a source of jank.
+    let next=s.dpr;
+    if(mobile){
+      const min=max*.58;
+      if(fps<32) next=Math.max(min,s.dpr*(fps<21 ? .73 : .87));
+      else if(fps<43) next=Math.max(min,s.dpr*.94);
+      if(fps<53)s.lastBusy=now;
+      else if(now-s.lastBusy>5200 && now-s.lastQualityCheck>5100) next=Math.min(max,s.dpr+.07);
+    }else if(now-s.lastQualityCheck>=5000){
+      next=clamp(s.dpr+(fps<34 ? -.14 : fps>53 ? .08 : 0),Math.min(max,.75),max);
+    }
+    if(Math.abs(next-s.dpr)>.009){
+      s.dpr=next;s.lastQualityCheck=now;
+      resizeGL();
+    }
   }
 
   function updateMotion(now, dt) {
@@ -10227,37 +10339,33 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     }
   }
 
-  function renderFrame() {
-    if (!glState.started) return;
-    const now = performance.now();
-    glState.raf = glState.rafOwner.requestAnimationFrame(renderFrame);
-    if (!stageVisible() || (!glState.visible && !pipWindow)) { glState.lastTime = 0; return; }
-    const elapsed = glState.lastTime ? (now - glState.lastTime) / 1000 : 0;
-    const fpsLimit = quietMotion() ? 12 : (resting || state.lowPower || (document.querySelector('dialog[open]'))) ? 20 : 60;
-    if (elapsed && elapsed < 1 / fpsLimit - 0.001) return;
-    glState.lastTime = now;
-    const dt = clamp(elapsed || 0.016, 0.001, 0.16);
-    updateVisualTween(dt);
-    updateMotion(now,dt);
-    const gl = glState.gl;
-    if (!gl || gl.isContextLost()) return;
-    glState.world.render(journey.pose,glState.lift,glState.spin);
-    // Keep actual elapsed time separate from the stability limit for animation.
-    if (elapsed <= 0 || elapsed > 1 || fpsLimit < 60) {
-      glState.frames = glState.fpsClock = 0;
+  function renderFrame(stamp) {
+    const s=glState;
+    if (!s.started) return;
+    s.raf=s.rafOwner.requestAnimationFrame(renderFrame);
+    if (!stageVisible()) {
+      s.lastTime=s.nextFrame=0;
       return;
     }
-    glState.frames++;
-    glState.fpsClock += elapsed;
-    if (glState.fpsClock >= 3 && now - glState.lastQualityCheck >= 5000) {
-      const fps = glState.frames / glState.fpsClock;
-      const step = fps < 34 ? -0.14 : fps > 53 ? 0.08 : 0;
-      const max = glState.maxDpr;
-      glState.dpr = clamp(glState.dpr + step, Math.min(max,0.75), max);
-      resizeGL();
-      glState.frames = glState.fpsClock = 0;
-      glState.lastQualityCheck = now;
-    }
+    // Use the display's clock for pacing even when a late callback arrives.
+    // Keep simulation deltas in real seconds and don't catch up after a pause.
+    const now=performance.now();
+    const fpsLimit=quietMotion()?12:state.lowPower||resting?20:
+      s.compact && (now<s.scrollUntil || journey.pose.dream>.7)?30:60;
+    const interval=1000/fpsLimit;
+    if(s.lastTime && s.limit===fpsLimit && stamp<s.nextFrame-.8)return;
+    const elapsed=s.lastTime? (stamp-s.lastTime)/1000 : 0;
+    s.nextFrame=(!s.lastTime || s.limit!==fpsLimit || stamp-s.nextFrame>=interval)
+      ? stamp+interval : s.nextFrame+interval;
+    s.limit=fpsLimit;
+    s.lastTime=stamp;
+    const dt=clamp(elapsed || .016,.001,.16);
+    updateVisualTween(dt);
+    updateMotion(now,dt);
+    if (!s.gl || s.gl.isContextLost()) return;
+    // Resizing clears the buffer. Do it before this frame's draw.
+    adaptResolution(stamp,elapsed,fpsLimit);
+    s.world.render(journey.pose,s.lift,s.spin);
   }
 
   const quietMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -10604,6 +10712,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     updateCompanion();
   }
 
+  const compactScreen=()=>window.innerWidth<=720 || window.matchMedia('(pointer: coarse)').matches;
   // Place names come from the same representative sites as the field guide.
   // The weather choices and relief are artistic scenarios, never observations.
   const habitat = (() => {
@@ -10668,11 +10777,11 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     let active, key='', requested=false, light=[1,1,1];
 
     function schedule() {
-      if(glState.started || !active || requested) return;
+      if(glState.started || glState.compiling || !active || requested) return;
       requested=true;
       stage.ownerDocument.defaultView.requestAnimationFrame(()=>{
         requested=false;
-        if(glState.started)return;
+        if(glState.started || glState.compiling)return;
         const {id,site,night,weather}=active;
         const w=stage.clientWidth,h=stage.clientHeight;
         if(!w || !h) return;
@@ -10742,7 +10851,9 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       sky.style.setProperty('--sun',site.relief==='grotto'?'35%':'20%');
       if(sky.dataset.conditions!==weather) {
         sky.dataset.conditions=weather;
-        const count={rain:78,drift:68,snow:42}[weather]||0;
+        const compact=compactScreen();
+        const density=compact?{rain:32,drift:28,snow:20}:{rain:78,drift:68,snow:42};
+        const count=density[weather]||0;
         $('.weather-field').innerHTML=Array.from({length:count},(_,i)=>{
           const rain=weather==='rain', drift=weather==='drift';
           const seconds=rain?rand(.65,1.2):drift?rand(2,4):rand(6,13);
@@ -11684,7 +11795,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
 
   // A single static triangle buffer per habitat. The walkable shelf and the
   // animal sample the same relief. Remote islands sit at their own depths.
-  function coastMesh(site) {
+  function coastMesh(site,compact=false) {
     const {shore,relief:r}=site,ice=iceShore(site);
     const is=(...types)=>types.includes(r);
     const warm=is('volcano','cay','grotto');
@@ -11694,7 +11805,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     for(const s of r)seed=(seed*31+s.charCodeAt(0))>>>0;
     const rand=(a=0,b=1)=>a+(b-a)*((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
     const {sin,cos,PI,abs,max,min}=Math;
-    const vertex=[];
+    let vertex=new Float32Array(compact?460000:1200000),used=0;
     const rgb=n=>[(n>>16)/255,((n>>8)&255)/255,(n&255)/255];
     const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
     const tone=(a,t)=>a.map(v=>v*t);
@@ -11709,7 +11820,16 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       let nx=y*Z-z*Y,ny=z*X-x*Z,nz=x*Y-y*X;
       const inv=(two&&ny<0?-1:1)/(Math.hypot(nx,ny,nz)||1);
       nx*=inv;ny*=inv;nz*=inv;
-      for(const p of [a,b,c])vertex.push(p[0],p[1],p[2],nx,ny,nz,...col,kind);
+      if(used+30>vertex.length){
+        const larger=new Float32Array(vertex.length*2);
+        larger.set(vertex);vertex=larger;
+      }
+      for(const p of [a,b,c]){
+        vertex[used++]=p[0];vertex[used++]=p[1];vertex[used++]=p[2];
+        vertex[used++]=nx;vertex[used++]=ny;vertex[used++]=nz;
+        vertex[used++]=col[0];vertex[used++]=col[1];vertex[used++]=col[2];
+        vertex[used++]=kind;
+      }
     }
     function quad(a,b,c,d,col,k=0,two=true){tri(a,b,c,col,k,two);tri(c,d,a,col,k,two);}
     function grid(nx,nz,point,colour,k){
@@ -11728,14 +11848,14 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       }
     }
     // A tidal beach, a smooth granite bank or an abrupt lip of sea ice.
-    grid(116,95,(i,j)=>{
+    grid(compact?68:116,compact?52:95,(i,j)=>{
       const s=3.5-17*i*i,t=24*Math.pow(j-.5,3)*4+6*(j-.5);
       const [x,z]=toBay(s,t);
       return [x,shelf(s,t,ice,hasHole(site)),z];
     },p=>tone(base,rand(.986,1.018)),1);
     // A split in fixed ice gives the winter lake and polar habitats open water.
     if(['fast','hole','glass'].includes(shore)){
-      grid(36,45,(i,j)=>{
+      grid(compact?20:36,compact?26:45,(i,j)=>{
         const t=45*(j-.5),s=8+.5*cos(t*2)+.45*sin(3*t)+i*22;
         const [x,z]=toBay(s,t);
         return [x,(i===0?-.4:.11)+rand(-.04,.08)+.21*sin(s)*cos(t*2),z];
@@ -11802,7 +11922,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
     // so a sideways orbit reveals land behind the nearer headlands.
     const low=is('cay','steppe','sound','hummocks','ridges','tabular','bergs','shelf');
     for(let layer=0;layer<2;layer++){
-      const R=layer?29:58,off=rand(0,27),N=164;
+      const R=layer?29:58,off=rand(0,27),N=compact?100:164;
       let prev;
       for(let j=0;j<=N;j++){
         const a=(j/N-.5)*4.82,theta=a+off;
@@ -11838,7 +11958,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
         if(Math.abs(a-.13)<.29)continue;
         const x=sin(a)*d,z=-cos(a)*d,w=rand(2.65,4),h=rand(.58,.89);
         rock(x,-.13,z,w,h,w*.68,stone,green,11,true);
-        for(let j=0;j<38;j++) {
+        for(let j=0;j<(compact?15:38);j++) {
           const dx=w*rand(-.69,.69),dz=w*rand(-.25,.27);
           fir(x+dx,h*.48,z+dz,rand(.68,1.92)*(1-.4*abs(dx)/w));
         }
@@ -11856,7 +11976,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       palm(-3.16,.25,-1.67,1.95);
       palm(-3.98,.35,-2.97,2.08);
     }
-    for(let i=0;i<82;i++){
+    for(let i=0;i<(compact?52:82);i++){
       const a=rand(-2.15,2.15),d=rand(10,28),w=rand(.49,2.63);
       const high=ice&&is('bergs','tabular','shelf','ridges')&&i%4===0;
       const h=high?rand(.91,2.65):ice?rand(.13,.52):rand(.22,1.06);
@@ -11864,7 +11984,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       if(is('cay','bluff')&&abs(a)<1.28)continue;
       rock(sin(a)*d,-.093,-cos(a)*d,w,h,w*.78,ice?iceblue:stone,ice?snow:warm?green:stone,7,ice);
     }
-    for(let i=0;i<760;i++){
+    for(let i=0;i<(compact?242:760);i++){
       const s=rand(-6,2.1),t=rand(-8.9,5.27),[x,z]=toBay(s,t);
       const y=shelf(s,t,ice),side=abs(t)>2.42;
       if(s>-.95 && abs(t)<1.13)continue;
@@ -11886,12 +12006,16 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       if((sand||is('caldera','taiga')) && i%7)continue;
       rock(x,-.13,z,rand(.31,.91),rand(.24,ice? .48:.73),rand(.33,.98),ice?iceblue:stone,ice?snow:stone,6,ice);
     }
-    return new Float32Array(vertex);
+    return vertex.subarray(0,used);
   }
 
 
   // One projection for meshes, the analytic seal surface, reflections and droplets.
-  function makeWorld(gl,sealProgram,triangle,depthOutput){
+  const wakeSamples=()=>glState.mobile?6:14;
+  // Queue all programs before the first blocking query. On supporting
+  // devices the loading UI can keep painting while the GPU driver works.
+  function linkWorld(gl,sealSource){
+    const wakeCount=wakeSamples();
     function link(vs,fs) {
       const p=gl.createProgram();
       for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
@@ -11899,17 +12023,32 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
         gl.attachShader(p,shader);gl.deleteShader(shader);
       }
       gl.linkProgram(p);
-      if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
       return p;
     }
-    function batch(program,layout,buffer=gl.createBuffer()){
+    return {
+      seal:link(VERTEX_SHADER,sealSource),sky:link(VERTEX_SHADER,skyFS),
+      land:link(landVS,landFS),ocean:link(oceanVS,oceanFS(wakeCount)),
+      drops:link(dropVS,dropFS),crown:link(dropVS,`
+      precision mediump float;
+      varying float opacity;
+      void main(){
+        gl_FragColor=vec4(mix(vec3(.27,.84,.94),vec3(.98,1.,1.),opacity),opacity);
+      }
+    `)
+    };
+  }
+  function makeWorld(gl,programs,triangle,depthOutput){
+    const mobile=glState.mobile,sealProgram=programs.seal;
+    const wakeCount=wakeSamples();
+    function batch(program,layout,buffer=gl.createBuffer(),elements=null){
       const stride=Object.values(layout).reduce((a,b)=>a+b,0);
       let offset=0,count=3;
       const slots=Object.entries(layout).map(([name,n])=>{
         const arg=[gl.getAttribLocation(program,name),n,gl.FLOAT,false,stride*4,offset*4];offset+=n;return arg;
       });
       const uni={};
-      for(let j=0;j<gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);j++){
+      const total=gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);
+      for(let j=0;j<total;j++){
         const name=gl.getActiveUniform(program,j).name;
         uni[name.replace('[0]','')]=gl.getUniformLocation(program,name);
       }
@@ -11932,23 +12071,26 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
           else if(value.length===2)gl.uniform2fv(loc,value);
           else gl.uniform3fv(loc,value);
         }
-        gl.drawArrays(mode,0,count);
+        if(elements){
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+          gl.drawElements(mode,count,gl.UNSIGNED_SHORT,0);
+        }else gl.drawArrays(mode,0,count);
         for(const slot of slots)if(slot[0]>=0)gl.disableVertexAttribArray(slot[0]);
       }
-      return {draw,data};
-    }
-    const sky=batch(link(VERTEX_SHADER,skyFS),{aPosition:2},triangle);
-    const seal=batch(sealProgram,{aPosition:2},triangle);
-    const land=batch(link(landVS,landFS),{position:3,normal:3,colour:3,kind:1});
-    const ocean=batch(link(oceanVS,oceanFS),{position:3});
-    const drops=batch(link(dropVS,dropFS),{position:3,sizeOpacity:2});
-    const crown=batch(link(dropVS,`
-      precision mediump float;
-      varying float opacity;
-      void main(){
-        gl_FragColor=vec4(mix(vec3(.27,.84,.94),vec3(.98,1.,1.),opacity),opacity);
+      function grid({positions,indices}){
+        data(positions);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+        count=indices.length;
       }
-    `),{position:3,sizeOpacity:2});
+      return {draw,data,grid};
+    }
+    const sky=batch(programs.sky,{aPosition:2},triangle);
+    const seal=batch(sealProgram,{aPosition:2},triangle);
+    const land=batch(programs.land,{position:3,normal:3,colour:3,kind:1});
+    const ocean=batch(programs.ocean,{position:3},gl.createBuffer(),gl.createBuffer());
+    const drops=batch(programs.drops,{position:3,sizeOpacity:2});
+    const crown=batch(programs.crown,{position:3,sizeOpacity:2});
     // A tileable, mip-filtered slope/noise field for sand, sky and ripples.
     const noise=gl.createTexture();
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,noise);
@@ -11977,7 +12119,8 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Reflection framebuffer unavailable');
     }
     const {sin,cos,PI}=Math;
-    const trail=new Float32Array(42);
+    const trail=new Float32Array(3*wakeCount);
+    let mirrorKey,mirrorYaw,mirrorPitch,mirrorZoom,lastReflection=-1;
     const canTransmit=depthOutput;
     function frameFor(pose) {
       const {yaw,pitch,roll}=pose;
@@ -12059,7 +12202,7 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
         }
         crown.data(new Float32Array(film),true);crown.draw(params);
       }
-      burst(...q.spray,q.time-q.splash, state.lowPower?70:148,1.035,1);
+      burst(...q.spray,q.time-q.splash, state.lowPower?55:mobile?85:148,1.035,1);
       for(let j=q.trail.length-1;j>=0;j--){
         const [x,z,birth,heading]=q.trail[j],t=q.time-birth;
         if(t>.52)break;
@@ -12073,8 +12216,8 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       const {site,night,weather}=habitat.current;
       const icy=iceShore(site);
       if(lastSite!==site){
-        land.data(coastMesh(site));
-        if(oldIce!==icy || hasHole(site)!==Boolean(lastSite && hasHole(lastSite)))ocean.data(seaMesh(icy,hasHole(site)));
+        land.data(coastMesh(site,mobile));
+        if(oldIce!==icy || hasHole(site)!==Boolean(lastSite && hasHole(lastSite)))ocean.grid(seaMesh(icy,hasHole(site),mobile));
         lastSite=site;oldIce=icy;
       }
       const w=glState.width,h=glState.height;
@@ -12082,15 +12225,17 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
       const storm=['drift','rain'].includes(weather);
       const cloud=weather==='mist'? .91:storm? .73:weather==='snow'? .44:.09;
       const cam=camera(pose,w/h);
-      for(let i=0;i<14;i++){
-        const item=pose.trail[pose.trail.length-1-2*i];
-        trail.set(item?item.slice(0,3):[0,0,-100],i*3);
+      for(let i=0;i<wakeCount;i++){
+        const item=pose.trail[pose.trail.length-1-(mobile?4:2)*i];
+        trail[i*3]=item?item[0]:0;
+        trail[i*3+1]=item?item[1]:0;
+        trail[i*3+2]=item?item[2]:-100;
       }
       const params={
         ...cam,frame:frameFor(pose),view:[w,h],clock:pose.time,wind:seaState(weather,site),
         mirror:0,grain:0,reflection:1,animal:[pose.x,pose.y,pose.z],
         basking:pose.bask,heading:[sin(pose.yaw-spin),cos(pose.yaw-spin)],wet:pose.wet,stroke:pose.stroke,swimming:pose.swim,
-        impact:[...pose.spray,pose.splash],wake:trail,surface:pose.surface,dive:pose.dive,
+        impact:[...pose.spray,pose.splash],wake:trail,hasWake:+!!pose.trail.length,surface:pose.surface,dive:pose.dive,
         dark:+night,polar:+motion.aurora,tint:motion.polarTint,
         horizon:night?[.22,.416,.58]:storm?[.72,.8,.86]:[.955,.928,.835],
         topSky:night?[.021,.044,.141]:storm?[.27,.4,.53]:warm?[.084,.63,.89]:[.26,.59,.84],
@@ -12124,18 +12269,28 @@ body.pip .trick-buttons,body.desktop-mode .trick-buttons{display:none}
           gl.stencilFunc(gl.ALWAYS,1,255);
           gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);
         }
-        if((depthOutput && !p.mirror)||(p.mirror && pose.x>.15))seal.draw(p);
+        if((depthOutput && !p.mirror)||(p.mirror && pose.x>.15 && (!mobile || pose.dive<.9)))seal.draw(p);
         gl.enable(gl.DEPTH_TEST);
       }
       const flip=([x,y,z])=>[x,-y,z];
-      const ratio=Math.min(.52,(state.lowPower?280:516)/w);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,target);
-      mirrorSize(Math.max(2,Math.round(w*ratio)),Math.max(2,Math.round(h*ratio)));
-      gl.bindTexture(gl.TEXTURE_2D,null);
-      scene({...params,mirror:1,view:[rw,rh],eye:flip(cam.eye),camF:flip(cam.camF),camY:flip(cam.camY)});
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-      gl.bindTexture(gl.TEXTURE_2D,reflection);
+      // Shore reflections move slowly. Reuse them between updates while waves,
+      // the seal and its contact shadow continue to animate on every frame.
+      const compact=glState.compact;
+      const ratio=compact ? (state.lowPower ? .26 : .36) : Math.min(.52,(state.lowPower?280:516)/w);
+      const mw=Math.max(2,Math.round(w*ratio)),mh=Math.max(2,Math.round(h*ratio));
+      const refresh=state.lowPower?1/10:(pose.swim || pose.arc || pose.x>.15 || pose.spring)?1/30:1/12;
+      if(!compact || mw!==rw || mh!==rh || sceneKey!==mirrorKey || pose.time-lastReflection>=refresh-.001 ||
+          Math.abs(orbit.x-mirrorYaw)+Math.abs(orbit.y-mirrorPitch)>.028 || Math.abs(zoom-mirrorZoom)>.015){
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        mirrorSize(mw,mh);
+        gl.bindTexture(gl.TEXTURE_2D,null);
+        scene({...params,mirror:1,view:[rw,rh],eye:flip(cam.eye),camF:flip(cam.camF),camY:flip(cam.camY)});
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        gl.bindTexture(gl.TEXTURE_2D,reflection);
+        mirrorKey=sceneKey;lastReflection=pose.time;
+        mirrorYaw=orbit.x;mirrorPitch=orbit.y;mirrorZoom=zoom;
+      }
       scene(params);
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);

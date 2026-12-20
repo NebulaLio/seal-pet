@@ -40,11 +40,18 @@ const pass=m=>{report.checks.push(m);console.log('PASS',m)};
         if(counters.phase!==scene){counters.moves.push(scene);counters.phase=scene;}
       }else if(args[0]===this.POINTS){
         counters.spray=Math.max(counters.spray,args[2]);
-      }else if(this.getUniformLocation(program,'wake[0]')){
-        counters.trail=this.getUniform(program,this.getUniformLocation(program,'wake[0]'))[2];
-        counters.sea=args[2];
       }else if(args[2]>1000)counters.mesh=args[2];
       return draw.apply(this,args);
+    };
+    const indexed=WebGLRenderingContext.prototype.drawElements;
+    WebGLRenderingContext.prototype.drawElements=function(...args){
+      const program=this.getParameter(this.CURRENT_PROGRAM);
+      const wake=this.getUniformLocation(program,'wake[0]');
+      if(wake){
+        counters.trail=this.getUniform(program,wake)[2];
+        counters.sea=args[1];
+      }
+      return indexed.apply(this,args);
     };
   });
   const stage=p.locator('#stage');

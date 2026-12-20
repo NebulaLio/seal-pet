@@ -1,6 +1,6 @@
   // A single static triangle buffer per habitat. The walkable shelf and the
   // animal sample the same relief. Remote islands sit at their own depths.
-  function coastMesh(site) {
+  function coastMesh(site,compact=false) {
     const {shore,relief:r}=site,ice=iceShore(site);
     const is=(...types)=>types.includes(r);
     const warm=is('volcano','cay','grotto');
@@ -10,7 +10,7 @@
     for(const s of r)seed=(seed*31+s.charCodeAt(0))>>>0;
     const rand=(a=0,b=1)=>a+(b-a)*((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
     const {sin,cos,PI,abs,max,min}=Math;
-    const vertex=[];
+    let vertex=new Float32Array(compact?460000:1200000),used=0;
     const rgb=n=>[(n>>16)/255,((n>>8)&255)/255,(n&255)/255];
     const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
     const tone=(a,t)=>a.map(v=>v*t);
@@ -25,7 +25,16 @@
       let nx=y*Z-z*Y,ny=z*X-x*Z,nz=x*Y-y*X;
       const inv=(two&&ny<0?-1:1)/(Math.hypot(nx,ny,nz)||1);
       nx*=inv;ny*=inv;nz*=inv;
-      for(const p of [a,b,c])vertex.push(p[0],p[1],p[2],nx,ny,nz,...col,kind);
+      if(used+30>vertex.length){
+        const larger=new Float32Array(vertex.length*2);
+        larger.set(vertex);vertex=larger;
+      }
+      for(const p of [a,b,c]){
+        vertex[used++]=p[0];vertex[used++]=p[1];vertex[used++]=p[2];
+        vertex[used++]=nx;vertex[used++]=ny;vertex[used++]=nz;
+        vertex[used++]=col[0];vertex[used++]=col[1];vertex[used++]=col[2];
+        vertex[used++]=kind;
+      }
     }
     function quad(a,b,c,d,col,k=0,two=true){tri(a,b,c,col,k,two);tri(c,d,a,col,k,two);}
     function grid(nx,nz,point,colour,k){
@@ -44,14 +53,14 @@
       }
     }
     // A tidal beach, a smooth granite bank or an abrupt lip of sea ice.
-    grid(116,95,(i,j)=>{
+    grid(compact?68:116,compact?52:95,(i,j)=>{
       const s=3.5-17*i*i,t=24*Math.pow(j-.5,3)*4+6*(j-.5);
       const [x,z]=toBay(s,t);
       return [x,shelf(s,t,ice,hasHole(site)),z];
     },p=>tone(base,rand(.986,1.018)),1);
     // A split in fixed ice gives the winter lake and polar habitats open water.
     if(['fast','hole','glass'].includes(shore)){
-      grid(36,45,(i,j)=>{
+      grid(compact?20:36,compact?26:45,(i,j)=>{
         const t=45*(j-.5),s=8+.5*cos(t*2)+.45*sin(3*t)+i*22;
         const [x,z]=toBay(s,t);
         return [x,(i===0?-.4:.11)+rand(-.04,.08)+.21*sin(s)*cos(t*2),z];
@@ -118,7 +127,7 @@
     // so a sideways orbit reveals land behind the nearer headlands.
     const low=is('cay','steppe','sound','hummocks','ridges','tabular','bergs','shelf');
     for(let layer=0;layer<2;layer++){
-      const R=layer?29:58,off=rand(0,27),N=164;
+      const R=layer?29:58,off=rand(0,27),N=compact?100:164;
       let prev;
       for(let j=0;j<=N;j++){
         const a=(j/N-.5)*4.82,theta=a+off;
@@ -154,7 +163,7 @@
         if(Math.abs(a-.13)<.29)continue;
         const x=sin(a)*d,z=-cos(a)*d,w=rand(2.65,4),h=rand(.58,.89);
         rock(x,-.13,z,w,h,w*.68,stone,green,11,true);
-        for(let j=0;j<38;j++) {
+        for(let j=0;j<(compact?15:38);j++) {
           const dx=w*rand(-.69,.69),dz=w*rand(-.25,.27);
           fir(x+dx,h*.48,z+dz,rand(.68,1.92)*(1-.4*abs(dx)/w));
         }
@@ -172,7 +181,7 @@
       palm(-3.16,.25,-1.67,1.95);
       palm(-3.98,.35,-2.97,2.08);
     }
-    for(let i=0;i<82;i++){
+    for(let i=0;i<(compact?52:82);i++){
       const a=rand(-2.15,2.15),d=rand(10,28),w=rand(.49,2.63);
       const high=ice&&is('bergs','tabular','shelf','ridges')&&i%4===0;
       const h=high?rand(.91,2.65):ice?rand(.13,.52):rand(.22,1.06);
@@ -180,7 +189,7 @@
       if(is('cay','bluff')&&abs(a)<1.28)continue;
       rock(sin(a)*d,-.093,-cos(a)*d,w,h,w*.78,ice?iceblue:stone,ice?snow:warm?green:stone,7,ice);
     }
-    for(let i=0;i<760;i++){
+    for(let i=0;i<(compact?242:760);i++){
       const s=rand(-6,2.1),t=rand(-8.9,5.27),[x,z]=toBay(s,t);
       const y=shelf(s,t,ice),side=abs(t)>2.42;
       if(s>-.95 && abs(t)<1.13)continue;
@@ -202,6 +211,6 @@
       if((sand||is('caldera','taiga')) && i%7)continue;
       rock(x,-.13,z,rand(.31,.91),rand(.24,ice? .48:.73),rand(.33,.98),ice?iceblue:stone,ice?snow:stone,6,ice);
     }
-    return new Float32Array(vertex);
+    return vertex.subarray(0,used);
   }
 

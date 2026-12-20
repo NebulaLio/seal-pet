@@ -1311,6 +1311,7 @@
 // @include shaders
 // @include render
 // @include companion
+  const compactScreen=()=>window.innerWidth<=720 || window.matchMedia('(pointer: coarse)').matches;
 // @include habitat
 // @include journey
 // @include land

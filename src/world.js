@@ -1,5 +1,9 @@
   // One projection for meshes, the analytic seal surface, reflections and droplets.
-  function makeWorld(gl,sealProgram,triangle,depthOutput){
+  const wakeSamples=()=>glState.mobile?6:14;
+  // Queue all programs before the first blocking query. On supporting
+  // devices the loading UI can keep painting while the GPU driver works.
+  function linkWorld(gl,sealSource){
+    const wakeCount=wakeSamples();
     function link(vs,fs) {
       const p=gl.createProgram();
       for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
@@ -7,17 +11,32 @@
         gl.attachShader(p,shader);gl.deleteShader(shader);
       }
       gl.linkProgram(p);
-      if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
       return p;
     }
-    function batch(program,layout,buffer=gl.createBuffer()){
+    return {
+      seal:link(VERTEX_SHADER,sealSource),sky:link(VERTEX_SHADER,skyFS),
+      land:link(landVS,landFS),ocean:link(oceanVS,oceanFS(wakeCount)),
+      drops:link(dropVS,dropFS),crown:link(dropVS,`
+      precision mediump float;
+      varying float opacity;
+      void main(){
+        gl_FragColor=vec4(mix(vec3(.27,.84,.94),vec3(.98,1.,1.),opacity),opacity);
+      }
+    `)
+    };
+  }
+  function makeWorld(gl,programs,triangle,depthOutput){
+    const mobile=glState.mobile,sealProgram=programs.seal;
+    const wakeCount=wakeSamples();
+    function batch(program,layout,buffer=gl.createBuffer(),elements=null){
       const stride=Object.values(layout).reduce((a,b)=>a+b,0);
       let offset=0,count=3;
       const slots=Object.entries(layout).map(([name,n])=>{
         const arg=[gl.getAttribLocation(program,name),n,gl.FLOAT,false,stride*4,offset*4];offset+=n;return arg;
       });
       const uni={};
-      for(let j=0;j<gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);j++){
+      const total=gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);
+      for(let j=0;j<total;j++){
         const name=gl.getActiveUniform(program,j).name;
         uni[name.replace('[0]','')]=gl.getUniformLocation(program,name);
       }
@@ -40,23 +59,26 @@
           else if(value.length===2)gl.uniform2fv(loc,value);
           else gl.uniform3fv(loc,value);
         }
-        gl.drawArrays(mode,0,count);
+        if(elements){
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+          gl.drawElements(mode,count,gl.UNSIGNED_SHORT,0);
+        }else gl.drawArrays(mode,0,count);
         for(const slot of slots)if(slot[0]>=0)gl.disableVertexAttribArray(slot[0]);
       }
-      return {draw,data};
-    }
-    const sky=batch(link(VERTEX_SHADER,skyFS),{aPosition:2},triangle);
-    const seal=batch(sealProgram,{aPosition:2},triangle);
-    const land=batch(link(landVS,landFS),{position:3,normal:3,colour:3,kind:1});
-    const ocean=batch(link(oceanVS,oceanFS),{position:3});
-    const drops=batch(link(dropVS,dropFS),{position:3,sizeOpacity:2});
-    const crown=batch(link(dropVS,`
-      precision mediump float;
-      varying float opacity;
-      void main(){
-        gl_FragColor=vec4(mix(vec3(.27,.84,.94),vec3(.98,1.,1.),opacity),opacity);
+      function grid({positions,indices}){
+        data(positions);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,elements);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+        count=indices.length;
       }
-    `),{position:3,sizeOpacity:2});
+      return {draw,data,grid};
+    }
+    const sky=batch(programs.sky,{aPosition:2},triangle);
+    const seal=batch(sealProgram,{aPosition:2},triangle);
+    const land=batch(programs.land,{position:3,normal:3,colour:3,kind:1});
+    const ocean=batch(programs.ocean,{position:3},gl.createBuffer(),gl.createBuffer());
+    const drops=batch(programs.drops,{position:3,sizeOpacity:2});
+    const crown=batch(programs.crown,{position:3,sizeOpacity:2});
     // A tileable, mip-filtered slope/noise field for sand, sky and ripples.
     const noise=gl.createTexture();
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,noise);
@@ -85,7 +107,8 @@
       if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Reflection framebuffer unavailable');
     }
     const {sin,cos,PI}=Math;
-    const trail=new Float32Array(42);
+    const trail=new Float32Array(3*wakeCount);
+    let mirrorKey,mirrorYaw,mirrorPitch,mirrorZoom,lastReflection=-1;
     const canTransmit=depthOutput;
     function frameFor(pose) {
       const {yaw,pitch,roll}=pose;
@@ -167,7 +190,7 @@
         }
         crown.data(new Float32Array(film),true);crown.draw(params);
       }
-      burst(...q.spray,q.time-q.splash, state.lowPower?70:148,1.035,1);
+      burst(...q.spray,q.time-q.splash, state.lowPower?55:mobile?85:148,1.035,1);
       for(let j=q.trail.length-1;j>=0;j--){
         const [x,z,birth,heading]=q.trail[j],t=q.time-birth;
         if(t>.52)break;
@@ -181,8 +204,8 @@
       const {site,night,weather}=habitat.current;
       const icy=iceShore(site);
       if(lastSite!==site){
-        land.data(coastMesh(site));
-        if(oldIce!==icy || hasHole(site)!==Boolean(lastSite && hasHole(lastSite)))ocean.data(seaMesh(icy,hasHole(site)));
+        land.data(coastMesh(site,mobile));
+        if(oldIce!==icy || hasHole(site)!==Boolean(lastSite && hasHole(lastSite)))ocean.grid(seaMesh(icy,hasHole(site),mobile));
         lastSite=site;oldIce=icy;
       }
       const w=glState.width,h=glState.height;
@@ -190,15 +213,17 @@
       const storm=['drift','rain'].includes(weather);
       const cloud=weather==='mist'? .91:storm? .73:weather==='snow'? .44:.09;
       const cam=camera(pose,w/h);
-      for(let i=0;i<14;i++){
-        const item=pose.trail[pose.trail.length-1-2*i];
-        trail.set(item?item.slice(0,3):[0,0,-100],i*3);
+      for(let i=0;i<wakeCount;i++){
+        const item=pose.trail[pose.trail.length-1-(mobile?4:2)*i];
+        trail[i*3]=item?item[0]:0;
+        trail[i*3+1]=item?item[1]:0;
+        trail[i*3+2]=item?item[2]:-100;
       }
       const params={
         ...cam,frame:frameFor(pose),view:[w,h],clock:pose.time,wind:seaState(weather,site),
         mirror:0,grain:0,reflection:1,animal:[pose.x,pose.y,pose.z],
         basking:pose.bask,heading:[sin(pose.yaw-spin),cos(pose.yaw-spin)],wet:pose.wet,stroke:pose.stroke,swimming:pose.swim,
-        impact:[...pose.spray,pose.splash],wake:trail,surface:pose.surface,dive:pose.dive,
+        impact:[...pose.spray,pose.splash],wake:trail,hasWake:+!!pose.trail.length,surface:pose.surface,dive:pose.dive,
         dark:+night,polar:+motion.aurora,tint:motion.polarTint,
         horizon:night?[.22,.416,.58]:storm?[.72,.8,.86]:[.955,.928,.835],
         topSky:night?[.021,.044,.141]:storm?[.27,.4,.53]:warm?[.084,.63,.89]:[.26,.59,.84],
@@ -232,18 +257,28 @@
           gl.stencilFunc(gl.ALWAYS,1,255);
           gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);
         }
-        if((depthOutput && !p.mirror)||(p.mirror && pose.x>.15))seal.draw(p);
+        if((depthOutput && !p.mirror)||(p.mirror && pose.x>.15 && (!mobile || pose.dive<.9)))seal.draw(p);
         gl.enable(gl.DEPTH_TEST);
       }
       const flip=([x,y,z])=>[x,-y,z];
-      const ratio=Math.min(.52,(state.lowPower?280:516)/w);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,target);
-      mirrorSize(Math.max(2,Math.round(w*ratio)),Math.max(2,Math.round(h*ratio)));
-      gl.bindTexture(gl.TEXTURE_2D,null);
-      scene({...params,mirror:1,view:[rw,rh],eye:flip(cam.eye),camF:flip(cam.camF),camY:flip(cam.camY)});
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-      gl.bindTexture(gl.TEXTURE_2D,reflection);
+      // Shore reflections move slowly. Reuse them between updates while waves,
+      // the seal and its contact shadow continue to animate on every frame.
+      const compact=glState.compact;
+      const ratio=compact ? (state.lowPower ? .26 : .36) : Math.min(.52,(state.lowPower?280:516)/w);
+      const mw=Math.max(2,Math.round(w*ratio)),mh=Math.max(2,Math.round(h*ratio));
+      const refresh=state.lowPower?1/10:(pose.swim || pose.arc || pose.x>.15 || pose.spring)?1/30:1/12;
+      if(!compact || mw!==rw || mh!==rh || sceneKey!==mirrorKey || pose.time-lastReflection>=refresh-.001 ||
+          Math.abs(orbit.x-mirrorYaw)+Math.abs(orbit.y-mirrorPitch)>.028 || Math.abs(zoom-mirrorZoom)>.015){
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        mirrorSize(mw,mh);
+        gl.bindTexture(gl.TEXTURE_2D,null);
+        scene({...params,mirror:1,view:[rw,rh],eye:flip(cam.eye),camF:flip(cam.camF),camY:flip(cam.camY)});
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        gl.bindTexture(gl.TEXTURE_2D,reflection);
+        mirrorKey=sceneKey;lastReflection=pose.time;
+        mirrorYaw=orbit.x;mirrorPitch=orbit.y;mirrorZoom=zoom;
+      }
       scene(params);
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);

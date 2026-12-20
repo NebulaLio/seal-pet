@@ -5,12 +5,13 @@
     dpr: 0,
     maxDpr: 0,
     rafOwner: window,
-    started: false,
+    started: false, compiling: null,
     raf: 0,
     lastTime: 0,
     frames: 0,
     fpsClock: 0,
-    lastQualityCheck: 0,
+    lastQualityCheck: 0, lastBusy: 0, scrollUntil: 0,
+    mobile: false, compact: false, limit: 0, nextFrame: 0,
     width: 0,
     height: 0,
     visible: true
@@ -20,11 +21,6 @@
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      const log = gl.getShaderInfoLog(shader);
-      gl.deleteShader(shader);
-      throw new Error(`Shader compile failed: ${log}`);
-    }
     return shader;
   }
 
@@ -104,7 +100,7 @@
 
   function renderMode() {
     const three = glState.started;
-    const coarse = window.innerWidth <= 720 || window.matchMedia('(pointer: coarse)').matches;
+    const coarse = compactScreen();
     dom.canvas.hidden = !three;
     dom.fallback.hidden = three;
     dom.stage.toggleAttribute('data-scene3d',three);
@@ -124,7 +120,7 @@
 
   function startFrames() {
     stopFrames();
-    if (!glState.started) return;
+    if (!glState.started || (!pipWindow && (!glState.visible || document.hidden || document.querySelector('dialog[open]')))) return;
     glState.rafOwner = dom.stage.ownerDocument.defaultView;
     glState.raf = glState.rafOwner.requestAnimationFrame(renderFrame);
   }
@@ -133,6 +129,7 @@
     if (message) console.warn(message);
     stopFrames();
     glState.world = glState.gl = glState.program = null;
+    glState.compiling = null;
     glState.started = false;
     glState.width = glState.height = 0;
     renderMode();
@@ -152,13 +149,23 @@
     if(typeof IntersectionObserver==='function'){
       new IntersectionObserver(([entry])=>{
         glState.visible=entry.isIntersecting;
-        glState.lastTime=0;
+        if(!pipWindow)startFrames();
       }).observe(dom.stage);
     }
+    // Stop requesting frames altogether while the scene is covered. Observe
+    // the open attribute so native Escape/back actions resume the game too.
+    const modalChanges=new MutationObserver(()=>{if(!pipWindow)startFrames()});
+    for(const dialog of document.querySelectorAll('dialog')){
+      modalChanges.observe(dialog,{attributes:true,attributeFilter:['open']});
+    }
+    document.addEventListener('visibilitychange',()=>{if(!pipWindow)startFrames()});
+    window.addEventListener('scroll',()=>{
+      if(glState.compact)glState.scrollUntil=performance.now()+135;
+    },{passive:true});
     initGL();
   }
 
-  function initGL() {
+  async function initGL() {
     const canvas = dom.canvas;
     let gl = null;
     try {
@@ -178,22 +185,32 @@
       return;
     }
 
+    const session={};
+    glState.compiling=session;
     try {
-      const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
       // The water pass needs both per-pixel depth and a seal silhouette.
       // Use the tinted overlay path when either facility is unavailable.
       const depthOutput=gl.getContextAttributes().stencil && Boolean(gl.getExtension('EXT_frag_depth'));
       const header=depthOutput?'#extension GL_EXT_frag_depth : enable\n#define HAS_DEPTH 1\n':'';
-      const fs = compileShader(gl, gl.FRAGMENT_SHADER, header+FRAGMENT_SHADER);
-      const program = gl.createProgram();
-      gl.attachShader(program, vs);
-      gl.attachShader(program, fs);
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        throw new Error(`Program link failed: ${gl.getProgramInfoLog(program)}`);
+      glState.mobile=compactScreen();
+      const profile=glState.mobile?'#define MOBILE_SCENE 1\n':'';
+      const parallel=glState.mobile && gl.getExtension('KHR_parallel_shader_compile');
+      const programs=linkWorld(gl,header+profile+FRAGMENT_SHADER);
+      const pending=Object.values(programs);
+      if(parallel){
+        const deadline=performance.now()+8000;
+        while(performance.now()<deadline && pending.some(p=>!gl.getProgramParameter(p,parallel.COMPLETION_STATUS_KHR))){
+          await new Promise(resolve=>window.requestAnimationFrame(resolve));
+          if(session!==glState.compiling || gl.isContextLost())return;
+        }
       }
-      gl.deleteShader(vs);
-      gl.deleteShader(fs);
+      for(const p of pending){
+        if(!gl.getProgramParameter(p,gl.LINK_STATUS)){
+          const logs=gl.getAttachedShaders(p).map(shader=>gl.getShaderInfoLog(shader));
+          throw Error([gl.getProgramInfoLog(p),...logs].filter(Boolean).join('\n')||'Shader link failed');
+        }
+      }
+      const program=programs.seal;
       gl.useProgram(program);
 
       const buffer = gl.createBuffer();
@@ -209,7 +226,7 @@
 
       gl.enable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
-      glState.world=makeWorld(gl,program,buffer,depthOutput);
+      glState.world=makeWorld(gl,programs,buffer,depthOutput);
       gl.disable(gl.BLEND);
       gl.clearColor(0, 0, 0, 0);
 
@@ -230,6 +247,7 @@
       glState.gl = gl;
       glState.program = program;
       glState.uniforms = uniforms;
+      glState.compiling = null;
       glState.started = true;
       resizeGL();
       updateMotion(performance.now(), 0.016);
@@ -244,26 +262,66 @@
     }
   }
 
+  // Limit the drawing buffer, not the CSS size of the stage or its controls.
+  // In landscape a DPR cap alone is still too costly for a phone or tablet.
   function resizeGL() {
     const gl = glState.gl;
     if (!gl) return;
     const w = Math.max(1, dom.stage.clientWidth);
     const h = Math.max(1, dom.stage.clientHeight);
     const host = dom.stage.ownerDocument.defaultView;
-    const cap = Math.min(host.devicePixelRatio || 1, state.lowPower ? 1 : host.innerWidth <= 720 ? 1.4 : 1.55);
-    if (glState.maxDpr !== cap) {
-      glState.maxDpr = cap;
-      glState.dpr = cap;
+    const compact = glState.mobile || host.innerWidth<=720;
+    const maxPixels = state.lowPower ? 104000 : 218000;
+    const cap = Math.min(host.devicePixelRatio || 1, compact
+      ? Math.min(state.lowPower ? .80 : 1.12, Math.sqrt(maxPixels/(w*h)))
+      : state.lowPower ? 1 : 1.55);
+    if (glState.maxDpr !== cap || glState.compact!==compact || glState.eco!==state.lowPower) {
+      glState.compact=compact;
+      glState.eco=state.lowPower;
+      glState.maxDpr=cap;
+      glState.dpr=compact ? Math.min(1,cap) : cap;
+      glState.frames=glState.fpsClock=glState.lastQualityCheck=0;
+      glState.lastBusy=performance.now();
     }
-    const nextDpr = Math.min(cap, glState.dpr);
-    const pixelW = Math.max(1, Math.round(w * nextDpr));
-    const pixelH = Math.max(1, Math.round(h * nextDpr));
+    const pixelW = Math.max(1, Math.round(w * glState.dpr));
+    const pixelH = Math.max(1, Math.round(h * glState.dpr));
     if (glState.width === pixelW && glState.height === pixelH) return;
     glState.width = pixelW;
     glState.height = pixelH;
     dom.canvas.width = pixelW;
     dom.canvas.height = pixelH;
     gl.viewport(0, 0, pixelW, pixelH);
+  }
+
+  function adaptResolution(now,elapsed,fpsLimit) {
+    const s=glState;
+    if (elapsed<=0 || elapsed>.4 || fpsLimit<60 || dom.loading.isConnected) {
+      s.frames=s.fpsClock=0;
+      return;
+    }
+    s.frames++;
+    s.fpsClock+=elapsed;
+    const mobile=s.compact;
+    if(s.fpsClock<(mobile?1.15:3))return;
+    const fps=s.frames/s.fpsClock;
+    s.frames=s.fpsClock=0;
+    const max=s.maxDpr;
+    // Lower quickly on a slow GPU. Require sustained spare time before
+    // stepping back up so resizing buffers doesn't become a source of jank.
+    let next=s.dpr;
+    if(mobile){
+      const min=max*.58;
+      if(fps<32) next=Math.max(min,s.dpr*(fps<21 ? .73 : .87));
+      else if(fps<43) next=Math.max(min,s.dpr*.94);
+      if(fps<53)s.lastBusy=now;
+      else if(now-s.lastBusy>5200 && now-s.lastQualityCheck>5100) next=Math.min(max,s.dpr+.07);
+    }else if(now-s.lastQualityCheck>=5000){
+      next=clamp(s.dpr+(fps<34 ? -.14 : fps>53 ? .08 : 0),Math.min(max,.75),max);
+    }
+    if(Math.abs(next-s.dpr)>.009){
+      s.dpr=next;s.lastQualityCheck=now;
+      resizeGL();
+    }
   }
 
   function updateMotion(now, dt) {
@@ -431,35 +489,31 @@
     }
   }
 
-  function renderFrame() {
-    if (!glState.started) return;
-    const now = performance.now();
-    glState.raf = glState.rafOwner.requestAnimationFrame(renderFrame);
-    if (!stageVisible() || (!glState.visible && !pipWindow)) { glState.lastTime = 0; return; }
-    const elapsed = glState.lastTime ? (now - glState.lastTime) / 1000 : 0;
-    const fpsLimit = quietMotion() ? 12 : (resting || state.lowPower || (document.querySelector('dialog[open]'))) ? 20 : 60;
-    if (elapsed && elapsed < 1 / fpsLimit - 0.001) return;
-    glState.lastTime = now;
-    const dt = clamp(elapsed || 0.016, 0.001, 0.16);
-    updateVisualTween(dt);
-    updateMotion(now,dt);
-    const gl = glState.gl;
-    if (!gl || gl.isContextLost()) return;
-    glState.world.render(journey.pose,glState.lift,glState.spin);
-    // Keep actual elapsed time separate from the stability limit for animation.
-    if (elapsed <= 0 || elapsed > 1 || fpsLimit < 60) {
-      glState.frames = glState.fpsClock = 0;
+  function renderFrame(stamp) {
+    const s=glState;
+    if (!s.started) return;
+    s.raf=s.rafOwner.requestAnimationFrame(renderFrame);
+    if (!stageVisible()) {
+      s.lastTime=s.nextFrame=0;
       return;
     }
-    glState.frames++;
-    glState.fpsClock += elapsed;
-    if (glState.fpsClock >= 3 && now - glState.lastQualityCheck >= 5000) {
-      const fps = glState.frames / glState.fpsClock;
-      const step = fps < 34 ? -0.14 : fps > 53 ? 0.08 : 0;
-      const max = glState.maxDpr;
-      glState.dpr = clamp(glState.dpr + step, Math.min(max,0.75), max);
-      resizeGL();
-      glState.frames = glState.fpsClock = 0;
-      glState.lastQualityCheck = now;
-    }
+    // Use the display's clock for pacing even when a late callback arrives.
+    // Keep simulation deltas in real seconds and don't catch up after a pause.
+    const now=performance.now();
+    const fpsLimit=quietMotion()?12:state.lowPower||resting?20:
+      s.compact && (now<s.scrollUntil || journey.pose.dream>.7)?30:60;
+    const interval=1000/fpsLimit;
+    if(s.lastTime && s.limit===fpsLimit && stamp<s.nextFrame-.8)return;
+    const elapsed=s.lastTime? (stamp-s.lastTime)/1000 : 0;
+    s.nextFrame=(!s.lastTime || s.limit!==fpsLimit || stamp-s.nextFrame>=interval)
+      ? stamp+interval : s.nextFrame+interval;
+    s.limit=fpsLimit;
+    s.lastTime=stamp;
+    const dt=clamp(elapsed || .016,.001,.16);
+    updateVisualTween(dt);
+    updateMotion(now,dt);
+    if (!s.gl || s.gl.isContextLost()) return;
+    // Resizing clears the buffer. Do it before this frame's draw.
+    adaptResolution(stamp,elapsed,fpsLimit);
+    s.world.render(journey.pose,s.lift,s.spin);
   }

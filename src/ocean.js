@@ -165,7 +165,7 @@
       gl_Position=project(P);
     }
   `;
-  const oceanFS=`
+  const oceanFS=wakeCount=>`
     precision highp float;
     ${cameraGL}
     ${climateGL}
@@ -173,7 +173,8 @@
     uniform sampler2D reflection;
     uniform vec3 animal,deepWater,lagoon,impact,surface;
     uniform float overSeal,dive;
-    uniform vec3 wake[14];
+    uniform vec3 wake[${wakeCount}];
+    uniform float hasWake;
     varying vec3 P;
     varying vec2 slope;
     varying float depth;
@@ -213,7 +214,7 @@
         sl+=offset*strength*.46;
       }
       if(distance(u,animal.xz)<5.6){
-        for(int i=0;i<14;i++){
+        if(hasWake>.5)for(int i=0;i<${wakeCount};i++){
           vec3 a=wake[i];
           float age=clock-a.z;
           if(age>0. && age<3.1){
@@ -281,25 +282,30 @@
       gl_FragColor=vec4(c,opacity*(1.-smoothstep(.58,1.,r)));
     }
   `;
-  function seaMesh(ice,hole){
-    const out=[];
-    function point(i,j){
-      const stretch=t=>t*7+Math.pow(t,7)*63;
-      const x=stretch(i/86-1),z=stretch(j/86-1);
-      const s=(.86*x-.51*z)/.9997,t=(.51*x+.86*z)/.9997;
-      return [x,shelf(s,t,ice,hole),z];
-    }
-    let prev;
-    for(let j=0;j<=172;j++){
-      const row=[];
-      for(let i=0;i<=172;i++){
-        const p=point(i,j);
-        if(i&&j && Math.min(prev[i-1][1],prev[i][1],row[i-1][1],p[1])<.25)
-          out.push(...prev[i-1],...prev[i],...p,...p,...row[i-1],...prev[i-1]);
-        row.push(p);
+  function seaMesh(ice,hole,compact=false){
+    // The same waves run on a shared vertex grid. Uint16 indices keep this
+    // compatible with WebGL 1, including the largest 173 x 173 grid.
+    const half=compact?47:86,side=half*2+1;
+    const positions=new Float32Array(side*side*3);
+    const indices=new Uint16Array((side-1)*(side-1)*6);
+    const coord=Float32Array.from({length:side},(_,i)=>{
+      const t=i/half-1;
+      return t*7+Math.pow(t,7)*63;
+    });
+    let used=0;
+    for(let j=0;j<side;j++){
+      const z=coord[j];
+      for(let i=0;i<side;i++){
+        const x=coord[i],a=j*side+i,b=a-1,c=a-side,d=c-1;
+        const s=(.86*x-.51*z)/.9997,t=(.51*x+.86*z)/.9997;
+        positions[3*a]=x;
+        positions[3*a+1]=shelf(s,t,ice,hole);
+        positions[3*a+2]=z;
+        if(i&&j&&Math.min(positions[3*d+1],positions[3*c+1],positions[3*b+1],positions[3*a+1])<.25){
+          indices[used++]=d;indices[used++]=c;indices[used++]=a;
+          indices[used++]=a;indices[used++]=b;indices[used++]=d;
+        }
       }
-      prev=row;
     }
-    return new Float32Array(out);
+    return {positions,indices:indices.subarray(0,used)};
   }
-

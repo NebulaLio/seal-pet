@@ -250,6 +250,11 @@
 
       vec2 res = vec2(d, 0.0);
 
+      #ifdef MOBILE_SCENE
+        // The eyes, muzzle details and whiskers all start in front of z=.8.
+        // Behind the face their lower bound cannot improve this step.
+        if(hq.z+res.x<.80)return res;
+      #endif
       /* nose + optional elephant trunk + hood
          The muzzle's forward reach scales with uSnout, so the nose must
          ride on the front of it — otherwise long-snouted species bury it. */
@@ -285,7 +290,7 @@
       if (dEye < res.x) res = vec2(dEye, 1.0);
 
       /* whiskers */
-      float dWhisk = min(whiskerSet(hq, -1.0), whiskerSet(hq, 1.0));
+      float dWhisk = whiskerSet(vec3(abs(hq.x),hq.yz), 1.0);
       if (dWhisk < res.x) res = vec2(dWhisk, 3.0);
 
       return res;
@@ -303,6 +308,10 @@
     }
 
     float calcAO(vec3 p, vec3 n) {
+      #ifdef MOBILE_SCENE
+        float h=.078;
+        return clamp(1.-5.35*(h-map(p+n*h).x),0.,1.);
+      #else
       float occ = 0.0;
       float sca = 1.0;
       for (int i = 0; i < 4; i++) {
@@ -312,6 +321,7 @@
         sca *= 0.70;
       }
       return clamp(1.0 - 2.35 * occ, 0.0, 1.0);
+      #endif
     }
 
     vec2 trace(vec3 ro, vec3 rd) {
@@ -322,12 +332,26 @@
       float disc = b * b - c;
       if (disc < 0.0) return vec2(-1.0, 0.0);
       float t = max(0.02, -b - sqrt(disc));
-      for (int i = 0; i < 96; i++) {
+      float endT=-b+sqrt(disc);
+      #ifdef MOBILE_SCENE
+        // Clip empty sky/sand in seal space. Include the full hop, head
+        // tilt, flipped tail and raised chest, including during belly pats.
+        if(abs(rd.y)>.0001){
+          vec2 y=(vec2(-.44,1.60+.25*uGesture.x)+uBounce-ro.y)/rd.y;
+          t=max(t,min(y.x,y.y));
+          endT=min(endT,max(y.x,y.y));
+          if(t>endT)return vec2(-1.,0.);
+        }
+        const int steps=64;
+      #else
+        const int steps=96;
+      #endif
+      for (int i = 0; i < steps; i++) {
         vec3 p = ro + rd * t;
         vec2 h = map(p);
         if (h.x < 0.0006 + t * 0.00035) return vec2(t, h.y);
         t += max(h.x * .92, 0.0015);
-        if (t > -b+1.83) break;
+        if (t > endT) break;
       }
       return vec2(-1.0, 0.0);
     }
@@ -526,6 +550,14 @@
         if(mirror<.5 && wp.y<waves(wp.xz).x && swimming<.01)discard;
       #endif
       vec3 p=ro+rd*hit.x;
+      #ifdef MOBILE_SCENE
+        // Wave distortion blurs fine detail in the small reflection buffer.
+        if(mirror>.5){
+          vec3 tone=mix(uFur,uBelly,1.-smoothstep(.30,.54,p.y));
+          gl_FragColor=vec4(tone*uLight*(.53+.35*smoothstep(.10,.85,p.y)),min(hit.x/64.,1.));
+          return;
+        }
+      #endif
       vec3 n = calcNormal(p);
       vec3 col;
 
